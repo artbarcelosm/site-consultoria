@@ -99,25 +99,34 @@ figcaption{font-weight:600;font-size:20px;margin-top:14px}
 .go .in{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;align-items:center}
 .go h2{font-size:clamp(46px,7.6vw,104px);line-height:1}
 .go p{font-size:clamp(17px,1.6vw,20px);margin-top:22px;max-width:32ch}
-form{color-scheme:light;background:#fff;color:var(--tinta);border-radius:30px;padding:clamp(20px,2.6vw,34px)}
+form{color-scheme:light;background:var(--claro);color:var(--tinta);border-radius:30px;padding:clamp(20px,2.6vw,34px)}
 form{display:flex;flex-direction:column;min-height:400px}
 [hidden]{display:none!important}
 .topo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
-.topo button{width:44px;height:44px;border:0;border-radius:50%;background:var(--claro);display:grid;place-items:center;flex:none}
+.topo button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
 .topo svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .barra{flex:1;height:7px;border-radius:9px;background:#e4d8f6;overflow:hidden}
 .barra i{display:block;height:100%;width:0;border-radius:9px;background:var(--roxo);transition:width .5s var(--e)}
 .topo span{width:30px;text-align:right;font-size:13.5px}
 .passo{animation:entra .4s var(--e) both}
 .passo h3,.passo label{display:block;font-weight:600;font-size:clamp(25px,2.7vw,35px);line-height:1.12;letter-spacing:-.045em;margin-bottom:18px}
-.passo .selo{display:inline-block;background:#e9dcff;color:#4f05b3;font-weight:600;font-size:14px;border-radius:9px;padding:5px 12px;margin-bottom:16px}
+.passo .selo{display:inline-block;background:#e4d3ff;color:#4f05b3;font-weight:600;font-size:14.5px;border-radius:99px;padding:6px 15px;margin-bottom:18px}
+.fichas{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
+.fichas span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dccdf3;border-radius:99px;padding:7px 15px;font-size:14px}
+.fichas svg,form .btn svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+form .btn{gap:12px;box-shadow:0 14px 28px -12px var(--roxo)}
+.go .passo .ajuda{color:#5d4a7c;font-size:16.5px;margin:-8px 0 18px}
+.passo .aceite{display:flex;gap:14px;background:#fff;border:1px solid #dccdf3;border-radius:20px;padding:18px;font-weight:400;font-size:15.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 8px;cursor:pointer}
+.passo .aceite input{flex:none;width:24px;min-height:24px;height:24px;margin:1px 0 0;padding:0;accent-color:var(--roxo)}
+.link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;font-size:15px}
+.go .nota{font-size:13.5px;margin:16px auto 0;text-align:center;color:#5d4a7c;max-width:36ch}
+dialog{color-scheme:light;border:0;border-radius:28px;padding:clamp(22px,4vw,36px);width:min(520px,calc(100vw - 32px));color:var(--tinta);background:#fff}
+dialog::backdrop{background:#0c0716cc}
+.go dialog p{font-size:15.5px;margin:14px 0 0;max-width:none}
+dialog .btn{width:100%;margin-top:22px}
 .go .passo p{font-size:15.5px;margin:0 0 8px;max-width:none}
-.passo input{display:block;width:100%;min-height:62px;padding:0 18px;font:400 18px Sora,sans-serif;color:var(--tinta);background:var(--claro);border:2px solid #cbb8ea;border-radius:18px}
-.passo input:focus{outline:0;border-color:var(--roxo)}
-.ops{display:grid;gap:8px}
-.ops button{text-align:left;min-height:50px;padding:10px 16px;border:2px solid #dccdf3;border-radius:16px;background:var(--claro);font-size:16px;transition:transform .2s,border-color .2s}
-.ops button:hover{transform:translateX(5px);border-color:var(--roxo)}
-.ops [aria-pressed=true]{background:var(--roxo);border-color:var(--roxo);color:#fff}
+.passo input{display:block;width:100%;min-height:62px;padding:0 18px;font:400 18px Sora,sans-serif;color:var(--tinta);background:#fff;border:2px solid #cbb8ea;border-radius:18px}
+.passo input:focus{outline:4px solid #7208ff40;outline-offset:0;border-color:var(--roxo)}
 .go .erro{color:#b3123c;font-size:14.5px;margin:10px 0 0;min-height:24px}
 form .btn{width:100%;min-height:60px;margin-top:auto}
 
@@ -203,9 +212,16 @@ footer .logo{color:#fff}
   <div class="topo"><button type="button" id="volta" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="barra"><i id="barra"></i></div><span id="conta" aria-live="polite"></span></div>
   <div class="passo" id="passo"></div>
   <p class="erro" id="erro" role="alert"></p>
-  <button class="btn" id="segue">Começar</button>
-  <a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5527997067652" hidden>Enviar pelo WhatsApp</a>
+  <button class="btn" id="segue"><span id="rotulo">Começar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5527997067652" hidden>Enviar</a>
+  <p class="nota" id="nota" hidden>Abre o WhatsApp com suas respostas prontas. É só tocar em enviar lá.</p>
  </form>
+ <dialog id="priv" aria-labelledby="privt"><h3 id="privt">Política de Privacidade</h3>
+  <p><b>O que pedimos:</b> nome, WhatsApp, Instagram e, se você quiser, e-mail.</p>
+  <p><b>Para quê:</b> só para Arthur Barcelos, da AB TEAM, conversar com você sobre a consultoria.</p>
+  <p><b>Onde ficam:</b> este site não armazena suas respostas. Elas chegam à AB TEAM na mensagem que você envia pelo WhatsApp.</p>
+  <p><b>Seus direitos:</b> você pode pedir para ver, corrigir ou apagar seus dados pelo WhatsApp (27) 99706-7652.</p>
+  <button type="button" class="btn" id="fecha">Entendi</button></dialog>
 </div></section>
 
 <section class="faq" id="perguntas"><div class="in">
@@ -252,36 +268,39 @@ $('abaT').onclick=()=>abre('T');$('abaD').onclick=()=>abre('D');abre('T');
 
 // FORMULÁRIO: uma pergunta por vez. Para mudar as perguntas, edite esta lista.
 const perguntas=[
- {id:'nome',t:'Como você se chama?',dica:'Seu nome',ac:'name',rot:'Nome',falta:'Escreva seu nome para continuar.'},
- {id:'insta',t:'Qual é o seu Instagram?',dica:'@seuperfil',ac:'off',rot:'Instagram',falta:'Escreva seu Instagram para continuar.'},
- {id:'objetivo',t:'Qual é o seu objetivo principal?',rot:'Objetivo',ops:['Ganhar massa muscular','Perder gordura','Melhorar a performance','Melhorar minha relação com a comida','Outro']},
- {id:'dias',t:'Quantos dias por semana você consegue treinar?',rot:'Posso treinar',ops:['1 a 2 dias','3 a 4 dias','5 a 6 dias']}];
-const hot=window.claude?.hot, total=perguntas.length;
-let passo=0, resp={};
-const guarda=()=>hot?.snapshot?.(()=>({passo,resp}));
+ {id:'nome',t:'Como você se chama?',dica:'Seu nome',tipo:'text',ac:'name',rot:'Nome',erro:v=>v?'':'Escreva seu nome para continuar.'},
+ {id:'whats',t:'Qual o seu WhatsApp?',ajuda:'Com DDD. É por lá que vamos conversar.',dica:'(27) 99999-9999',tipo:'tel',ac:'tel-national',rot:'WhatsApp',erro:v=>/^(55)?[1-9]\d{9,10}$/.test(v.replace(/\D/g,''))?'':'Confira o número, com DDD.'},
+ {id:'email',t:'E o seu e-mail?',ajuda:'Opcional.',dica:'voce@email.com',tipo:'email',ac:'email',rot:'E-mail',opcional:true,erro:v=>!v||/^\S+@\S+\.\S+$/.test(v)?'':'Confira o e-mail ou deixe em branco.'},
+ {id:'insta',t:'Qual o seu Instagram?',dica:'@seuperfil',tipo:'text',ac:'off',rot:'Instagram',erro:v=>v?'':'Escreva seu Instagram para continuar.'}];
+const hot=window.claude?.hot, total=perguntas.length+1;
+let passo=0, resp={}, aceito=false;
+const guarda=()=>hot?.snapshot?.(()=>({passo,resp,aceito}));
 const mostra=foco=>{
- const p=perguntas[passo-1], fim=passo>total, cx=$('passo');
+ const p=perguntas[passo-1], fim=passo===total, cx=$('passo');
  $('erro').textContent='';$('volta').style.visibility=passo?'visible':'hidden';
- $('barra').style.width=Math.min(passo,total+1)/(total+1)*100+'%';
- $('conta').textContent=p?passo+'/'+total:'';
- if(!passo)cx.innerHTML='<span class="selo">AB TEAM</span><h3>Formulário de interesse</h3><p>São 4 perguntas rápidas.</p><p>Suas respostas só são enviadas quando você confirmar no WhatsApp.</p>';
- else if(fim){cx.innerHTML='<h3>Tudo certo!</h3><p>Toque no botão abaixo para abrir o WhatsApp com suas respostas e envie a mensagem para mim.</p>';
-  $('enviar').href='https://wa.me/5527997067652?text='+encodeURIComponent('Olá, Arthur! Quero conhecer a consultoria AB TEAM.\n'+perguntas.map(q=>q.rot+': '+resp[q.id]).join('\n'))}
- else if(p.ops)cx.innerHTML=`<h3 id="tit">${p.t}</h3><div class="ops" role="group" aria-labelledby="tit">${p.ops.map(o=>`<button type="button" aria-pressed="${resp[p.id]===o}">${o}</button>`).join('')}</div>`;
- else{cx.innerHTML=`<label for="${p.id}">${p.t}</label><input id="${p.id}" autocomplete="${p.ac}" placeholder="${p.dica}">`;$(p.id).value=resp[p.id]||''}
- $('segue').hidden=fim||!!p?.ops;$('segue').textContent=passo?'Continuar':'Começar';$('enviar').hidden=!fim;
+ $('barra').style.width=passo/total*100+'%';$('conta').textContent=passo?passo+'/'+total:'';
+ if(!passo)cx.innerHTML='<span class="selo">Arthur Barcelos</span><h3>Formulário de interesse</h3><div class="fichas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Menos de 1 minuto</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Seus dados protegidos</span></div>';
+ else if(fim){
+  cx.innerHTML='<h3>Tudo certo, <span id="quem"></span>!</h3><label class="aceite" for="aceite"><input type="checkbox" id="aceite"><span>Autorizo Arthur Barcelos, da AB TEAM, a entrar em contato comigo por WhatsApp e e-mail e a guardar estas respostas só para esse fim.</span></label><button type="button" class="link" id="abrePriv">Política de Privacidade</button>';
+  $('quem').textContent=resp.nome.split(/\s+/)[0];$('aceite').checked=aceito;
+  $('aceite').onchange=e=>{aceito=e.target.checked;$('erro').textContent='';guarda()};
+  $('abrePriv').onclick=()=>$('priv').showModal();
+  $('enviar').href='https://wa.me/5527997067652?text='+encodeURIComponent('Olá, Arthur! Preenchi o formulário da AB TEAM.\n'+perguntas.filter(q=>resp[q.id]).map(q=>q.rot+': '+resp[q.id]).join('\n')+'\nAutorizo o contato por WhatsApp e e-mail.')}
+ else{cx.innerHTML=`<label for="${p.id}">${p.t}</label>${p.ajuda?`<p class="ajuda" id="ajuda">${p.ajuda}</p>`:''}<input id="${p.id}" type="${p.tipo}" autocomplete="${p.ac}" placeholder="${p.dica}"${p.ajuda?' aria-describedby="ajuda"':''}>`;$(p.id).value=resp[p.id]||''}
+ $('segue').hidden=fim;$('rotulo').textContent=passo?'Continuar':'Começar';$('enviar').hidden=$('nota').hidden=!fim;
  cx.style.animation='none';cx.offsetWidth;cx.style.animation='';
- if(foco)(cx.querySelector('input,.ops button')||(fim?$('enviar'):$('segue'))).focus({preventScroll:true});
+ if(foco)(cx.querySelector('input')||$('segue')).focus({preventScroll:true});
 };
 const vai=n=>{passo=n;mostra(true);guarda()};
 $('form').onsubmit=e=>{e.preventDefault();const p=perguntas[passo-1];
- if(passo>total)return;
- if(p){if(p.ops)return;resp[p.id]=$(p.id).value.trim();if(!resp[p.id]){$('erro').textContent=p.falta;$(p.id).focus();return}}
+ if(passo===total)return;
+ if(p){resp[p.id]=$(p.id).value.trim();const m=p.erro(resp[p.id]);if(m){$('erro').textContent=m;$(p.id).focus();return}}
  vai(passo+1)};
-$('passo').addEventListener('input',e=>{resp[e.target.id]=e.target.value;$('erro').textContent='';guarda()});
-$('passo').addEventListener('click',e=>{const b=e.target.closest('.ops button');if(b){resp[perguntas[passo-1].id]=b.textContent;vai(passo+1)}});
+$('passo').addEventListener('input',e=>{if(e.target.id==='aceite')return;resp[e.target.id]=e.target.value;$('erro').textContent='';guarda()});
+$('enviar').onclick=e=>{if(!aceito){e.preventDefault();$('erro').textContent='Marque a autorização para enviar.';$('aceite').focus()}};
 $('volta').onclick=()=>vai(Math.max(0,passo-1));
-const inicia=d=>{if(d?.resp){resp=d.resp;passo=d.passo|0}mostra(false)};
+$('fecha').onclick=()=>$('priv').close();
+const inicia=d=>{if(d?.resp){resp=d.resp;aceito=!!d.aceito;const falta=perguntas.findIndex(q=>q.erro((resp[q.id]||'').trim()));passo=Math.min(d.passo|0,falta<0?total:falta+1)}mostra(false)};
 mostra(false);hot?.ready?hot.ready(inicia):hot?.data&&inicia(hot.data);
 
 const vigia=new IntersectionObserver(([x])=>$('zap').classList.toggle('some',x.isIntersecting),{threshold:.3});vigia.observe($('form'));
