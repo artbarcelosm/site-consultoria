@@ -78,12 +78,10 @@ h1 span{display:inline-block;animation:sobe .8s var(--e) both;animation-delay:ca
 .cv .p{stroke-dasharray:1;animation:risca 5s ease-in-out infinite}
 .app{background:var(--claro);color:var(--tinta);display:grid;grid-template-columns:1fr minmax(0,240px);gap:28px;padding-bottom:0}
 .app ul{list-style:none;display:grid;gap:12px;margin:20px 0 34px}
-.app li{padding-left:24px;position:relative}
-.app li::before{content:"";position:absolute;left:0;top:.5em;width:11px;height:11px;border-radius:4px;background:var(--roxo)}
-.fone{align-self:end;background:#08040f;color:#fff;border-radius:34px 34px 0 0;padding:14px 12px 22px;font-size:13.5px;min-height:330px}
-.abas{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:12px}
-.abas button{border:0;background:none;border-radius:11px;min-height:44px;font-weight:600}
-.abas [aria-pressed=true]{background:var(--roxo)}
+.app li{display:flex;gap:13px}
+.app li svg{flex:none;width:23px;height:23px;margin-top:2px;fill:none;stroke:var(--roxo);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fone{align-self:end;background:#08040f;color:#fff;border-radius:34px 34px 0 0;padding:14px 12px 22px;font-size:13.5px;min-height:285px}
+.fone strong{display:block;font-weight:600;font-size:17px;margin:8px 4px 12px}
 .lin{display:flex;justify-content:space-between;gap:8px;background:var(--card);border-radius:12px;padding:11px 12px;margin-top:7px;line-height:1.35;transition:background .5s}
 .lin b{white-space:nowrap}.lin.on{background:var(--roxo)}
 .cham{display:flex;align-items:center;gap:12px;background:var(--roxo);border-radius:18px;padding:13px 15px;font-weight:600}
@@ -172,8 +170,8 @@ footer .logo{color:#fff}
   <article class="card mv"><h3>Feito pra sua vida</h3><p>Dieta e treino montados para sua rotina e preferências, e ao mesmo tempo te trazendo resultados!</p><div class="art" role="img" aria-label="Exemplos de semana: os dias de treino e descanso mudam conforme a rotina"><div class="sem" id="sem"></div><div class="chave"><span>Treino</span><span>Descanso</span></div></div></article>
   <article class="card l mv"><h3>Acompanhamento e ajustes</h3><p>Se você tiver alguma dificuldade, ou estagnar seu físico, ajustamos seu protocolo para que continue evoluindo.</p>
    <div class="art"><svg class="cv" viewBox="0 0 640 220" role="img" aria-label="Ilustração: a evolução estagna e volta a evoluir depois do ajuste"><path stroke="#d9c6ff" d="M12 196C80 190 120 128 190 122H330"/><path class="p" pathLength="1" stroke="#7208ff" d="M330 122C430 122 540 104 624 24"/><circle cx="330" cy="122" r="15" fill="#fff"/><text x="182" y="98">Estagnou</text><text x="330" y="170" text-anchor="middle">Ajuste</text><text x="530" y="36" text-anchor="end">Volta a evoluir</text></svg></div></article>
-  <article class="card l app mv"><div><h3>Aplicativo exclusivo AB TEAM</h3><ul><li>Sua dieta e as opções de troca</li><li>Registro de treinos e cargas</li><li>Vídeos de execução</li><li>Correção de exercícios</li><li>Lista de compras</li></ul></div>
-   <div class="fone"><div class="abas"><button id="abaT" aria-pressed="true">Treino</button><button id="abaD" aria-pressed="false">Dieta</button></div><div id="tela"></div></div></article>
+  <article class="card l app mv"><div><h3>Aplicativo exclusivo do Arthur</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Comunidade da consultoria</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Treino e dieta em um só lugar</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Anote e acompanhe suas cargas</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>Ferramentas que vão facilitar seu processo e adesão</li></ul></div>
+   <div class="fone" aria-hidden="true"><strong>Treino de hoje</strong><div id="tela"></div></div></article>
   <article class="card mv"><h3>Gente de verdade do outro lado</h3><p>Começamos com uma chamada de vídeo e seguimos em contato direto para tirar suas dúvidas.</p>
    <div class="art"><div class="cham"><img src="logo.png" alt="">Chamada de vídeo<div class="onda" id="onda" aria-hidden="true"></div></div><div class="msg eu">Hoje não consigo treinar. Passo para amanhã?</div><div class="msg">Pode, sim. Vou te mostrar como reorganizar a semana.</div></div></article>
  </div>
@@ -233,11 +231,13 @@ $('sem').innerHTML=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((d,i)=>`<div
 let qual=0;
 const semana=()=>{[...$('sem').children].forEach((d,i)=>d.classList.toggle('t',semanas[qual%semanas.length][i]==='1'));qual++};semana();
 
-const telas={T:[['Agachamento','60 kg'],['Leg press','120 kg'],['Cadeira extensora','35 kg'],['Panturrilha','40 kg']],D:[['Café da manhã','7h30'],['Almoço','12h30'],['Lanche','16h'],['Jantar','20h30']]};
+// treino de hoje: a linha destacada muda e a carga sobe
+const treino=[['Supino reto',40],['Remada baixa',50],['Agachamento',80],['Rosca direta',20]];
+const peso=k=>String(k).replace('.',',')+' kg';
+$('tela').innerHTML=treino.map(([a,k])=>`<div class="lin"><span>${a}</span><b>${peso(k)}</b></div>`).join('');
 let n=0;
-const abre=k=>{$('abaT').setAttribute('aria-pressed',k==='T');$('abaD').setAttribute('aria-pressed',k==='D');$('tela').innerHTML=telas[k].map(([a,b])=>`<div class="lin"><span>${a}</span><b>${b}</b></div>`).join('');n=0;foca()};
-const foca=()=>{[...$('tela').children].forEach((l,i)=>l.classList.toggle('on',i===n%4));n++};
-$('abaT').onclick=()=>abre('T');$('abaD').onclick=()=>abre('D');abre('T');
+const foca=()=>{const i=n%4, linhas=[...$('tela').children];linhas.forEach((l,j)=>l.classList.toggle('on',i===j));
+ linhas[i].lastElementChild.textContent=peso(treino[i][1]+2.5*(1+Math.floor(n/4)%3));n++};foca();
 
 const vigia=new IntersectionObserver(([x])=>$('zap').classList.toggle('some',x.isIntersecting),{threshold:.3});vigia.observe($('ficha'));
 if(!calmo){
