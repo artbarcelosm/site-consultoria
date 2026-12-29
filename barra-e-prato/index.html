@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>AB TEAM, consultoria online</title>
+<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e dieta de Arthur Barcelos, com a frase Evolua sem extremismos. A imagem principal é uma barra em 3D com uma anilha roxa de um lado e um prato de arroz com feijão do outro. Mostra treino, dieta, WhatsApp, aplicativo, chamadas, antes e depois arrastando uma anilha, formulário e equipe. Página de apresentação, landing page.">
+<meta name="description" content="Evolua sem extremismos. Consultoria online de treino e dieta com Arthur Barcelos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0716">
+<meta property="og:title" content="AB TEAM, consultoria online">
+<meta property="og:description" content="Treino de um lado, dieta do outro e Arthur Barcelos no meio, ajudando você a equilibrar os dois.">
+<meta property="og:image" content="https://consultoria-abteam.netlify.app/logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Gabarito:wght@600..900&display=swap">
+<style>
+:root{
+  --roxo:#7208ff; --noite:#0e0716; --tinta:#150c20; --lilas:#ece2ff; --cinza:#5b5266;
+  --lado:max(5vw,20px); --borda:max(var(--lado),calc((100vw - 1120px)/2));
+  --luz:radial-gradient(58% 100% at 50% 66%,#6419dc 0,#34107a 40%,#0e0716 80%);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--noite)}
+body{margin:0;color-scheme:light;background:#fff;color:var(--tinta);font:400 17px/1.55 Figtree,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:800;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(33px,3.7vw,48px)}
+h3{font-size:clamp(25px,2.2vw,29px)}
+p{text-wrap:pretty}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #b98cff;outline-offset:4px}
+
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:99px;background:var(--roxo);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+.bt:hover{background:var(--tinta)}
+.bt.claro{background:#fff;color:var(--roxo)}
+.bt.claro:hover{background:var(--tinta);color:#fff}
+
+/* topo */
+header{position:absolute;z-index:5;inset:0 0 auto;display:flex;align-items:center;gap:30px;height:76px;padding:0 var(--borda);color:#fff}
+.marca{display:flex;align-items:center;min-height:44px;gap:11px;margin-right:auto;font:800 20px Gabarito,sans-serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:28px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+header .bt{min-height:44px;padding:0 22px;font-size:15px}
+
+/* a barra: anilha de um lado, prato do outro */
+.barra{position:absolute;pointer-events:none}
+.barra img{position:absolute;top:0;height:100%;width:auto;max-width:none}
+.barra .treino{left:0}
+.barra .dieta{right:0}
+.barra i{position:absolute;top:0;bottom:0;left:calc(var(--d)*.77);right:calc(var(--d)*.66);background:url(fotos/ferro.webp) 0 0/100% 100%}
+
+/* abertura */
+.palco{--h:clamp(310px,100svh - 221px,min(560px,42vw));--d:calc(var(--h)*.72);position:relative;height:var(--h);background:var(--luz);overflow:clip}
+.palco .barra{height:var(--d);bottom:-7px;left:50%;width:min(100% - var(--lado)*2,1420px);translate:-50% 0;animation:equilibra 2s .15s both}
+.palco .treino{animation:entra-treino 2s .15s both}
+.palco .dieta{animation:entra-dieta 2s .15s both}
+@keyframes entra-treino{0%{translate:-90% 0;opacity:0}26%,100%{translate:0;opacity:1}}
+@keyframes equilibra{0%,24%{rotate:0deg}38%,54%{rotate:-2.4deg}72%{rotate:.7deg}86%{rotate:-.2deg}100%{rotate:0deg}}
+@keyframes entra-dieta{0%,34%{translate:90% 0;opacity:0}62%,100%{translate:0;opacity:1}}
+.arthur{position:absolute;bottom:-1px;left:50%;height:calc(var(--h)*.8);width:auto;max-width:none;translate:-50.6% 0}
+.fala{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 56px;align-items:center;padding:clamp(28px,3.4vw,46px) var(--borda) clamp(34px,3.8vw,52px);background:var(--roxo);color:#fff}
+h1{font-size:clamp(43px,5.3vw,70px);line-height:.98;letter-spacing:-.03em}
+.fala p{max-width:27em;margin-bottom:20px;font-size:clamp(18px,1.5vw,20px);line-height:1.45}
+
+/* arroz com feijão */
+.frase{padding:clamp(56px,6.6vw,92px) var(--borda);font:700 clamp(25px,2.85vw,37px)/1.2 Gabarito,sans-serif;letter-spacing:-.015em}
+.frase h2,.frase p{display:inline;font:inherit;letter-spacing:inherit}
+.frase p{color:#73668b}
+.frase>div{max-width:25em;text-wrap:pretty}
+
+/* treino e dieta */
+.dois{display:grid;grid-template-columns:1fr 1fr}
+.dois article{background:var(--lilas)}
+.dois .t{background:var(--noite);color:#fff}
+.dois img{width:100%;height:clamp(210px,25vw,430px);object-fit:cover}
+.dois .tx{padding:clamp(26px,2.8vw,38px) var(--lado) clamp(40px,4.4vw,60px)}
+.t .tx{padding-left:var(--borda)}
+.d .tx{padding-right:var(--borda)}
+.dois h3{font-size:clamp(32px,3.3vw,44px)}
+dt{margin-top:20px;font-weight:700;font-size:18px}
+dd{max-width:29em;color:var(--cinza)}
+.t dd{color:#c9bddb}
+
+/* acompanhamento */
+.eu{padding:clamp(56px,6vw,84px) var(--borda) clamp(48px,5vw,72px);background:var(--roxo);color:#fff}
+.eu h2{text-align:center}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(28px,4vw,56px);margin-top:clamp(30px,3.4vw,46px)}
+.tres figure{height:clamp(250px,29.6vw,410px);display:flex;justify-content:center;align-items:flex-start;overflow:hidden;-webkit-mask:linear-gradient(#000 82%,#0000);mask:linear-gradient(#000 82%,#0000)}
+.tres figure img{width:clamp(196px,22.4vw,310px);max-width:none;height:auto}
+.tres div:nth-child(odd) figure{padding-top:clamp(14px,1.7vw,24px)}
+.tres h3,.tres p{max-width:312px;margin-inline:auto}.tres h3{margin-block:14px 8px}
+.nota{margin-top:26px;text-align:center;font-size:14px;color:#e3d2ff}
+
+/* antes e depois */
+.ev{display:grid;grid-template-columns:1.1fr 1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(56px,6.400vw,90px) var(--borda);background:var(--lilas)}
+.ev .meio{order:1;text-align:center}
+.ev .meio p{max-width:17em;margin:12px auto 0;color:var(--cinza)}
+.ev figure+figure{order:2}
+.cp{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:26px;background:#d8c6f7;isolation:isolate;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cp>*{pointer-events:none}
+.cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cp .dp{clip-path:inset(0 0 0 calc(var(--x)*1%))}
+.cp i{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:6px;margin-left:-3px;background:linear-gradient(90deg,#77728a,#fff 45%,#a49fb4)}
+.cp .roda{inset:auto;left:calc(var(--x)*1%);bottom:14px;width:84px;height:84px;margin-left:-42px;rotate:calc((var(--x) - 50)*4.600deg);filter:drop-shadow(0 6px 10px #0006)}
+.cp span{position:absolute;top:14px;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:700;background:#fff}
+.cp .an{left:14px;opacity:calc((var(--x) - 12)/14)}
+.cp .de{right:14px;background:var(--roxo);color:#fff;opacity:calc((88 - var(--x))/14)}
+.cp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.cp:has(:focus-visible){outline:3px solid var(--roxo);outline-offset:4px}
+figcaption{margin-top:12px;text-align:center;text-wrap:balance;font-weight:600}
+
+/* falta só você */
+.ct{--d:clamp(200px,22vw,290px);padding:clamp(56px,6vw,84px) var(--borda) clamp(48px,5vw,68px);background:radial-gradient(56% 74% at 50% 40%,#6419dc 0,#34107a 40%,#0e0716 82%);color:#fff}
+.ct .cena{position:relative;height:var(--d)}
+.ct .barra{inset:0}
+.ct .cha{position:absolute;left:calc(var(--d)*.78);right:calc(var(--d)*.78);text-align:center}
+.ct h2{bottom:calc(50% + var(--d)*.032 + 16px)}
+.ct .baixo{top:calc(50% + var(--d)*.032 + 18px)}
+.ct .baixo p{max-width:25em;text-wrap:balance;margin:0 auto 18px;color:#e4d9f2}
+.quem{display:flex;justify-content:space-between;gap:24px;margin-top:26px;font-size:16px;line-height:1.4}
+.quem div{max-width:290px}.quem div+div{text-align:right}
+.quem small{display:block;margin-bottom:2px;font-size:15px;color:#c39bff;font-weight:600}
+.quem b{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.quem p{color:#c9bddb}
+
+/* pergunta e rodapé */
+.wa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 48px;padding:clamp(40px,4.200vw,58px) var(--borda);background:var(--roxo);color:#fff}
+.wa h2{font-size:clamp(29px,2.900vw,38px)}
+.wa p{margin-top:8px;font-size:18px}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding:22px var(--borda) 26px;background:var(--noite);color:#c9bddb;font-size:15px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;text-underline-offset:5px}
+
+@media(max-width:899px){
+  .fala{grid-template-columns:1fr}.quem{margin-top:42px}
+  .ev{grid-template-columns:1fr 1fr}.ev .meio{order:0;grid-column:1/3}.ev .meio p{max-width:none}
+}
+@media(max-width:789px){nav{display:none}}
+@media(max-width:699px){
+  header{height:66px}.marca{font-size:18px}.marca img{width:36px;height:36px}
+  .palco{--h:clamp(256px,72vw,400px);--d:calc(var(--h)*.58)}
+  .palco .barra{left:-30px;right:-16px;width:auto;translate:none;bottom:12px}
+  .arthur{height:calc(var(--h)*.66)}
+  .fala{padding-top:26px}.fala .bt,.wa .bt,.ct .bt{width:100%}
+  .tres{grid-template-columns:1fr;gap:44px;max-width:440px;margin-inline:auto}
+  .tres div:nth-child(odd) figure{padding-top:0}.tres figure{height:350px}.tres figure img{width:264px}.tres h3,.tres p{max-width:none}
+  .dois{grid-template-columns:1fr}.t .tx,.d .tx{padding-inline:var(--lado)}
+  .ev{grid-template-columns:1fr;gap:34px}.ev .meio{grid-column:auto}.ev figure{max-width:380px;width:100%;margin-inline:auto}
+  .ct{--d:clamp(140px,41vw,190px);overflow:clip}.ct .barra{inset:0 -34px}
+  .ct .cena{height:auto;padding-top:calc(var(--d) + 24px)}.ct .cena .barra{bottom:auto;height:var(--d)}
+  .ct .cha{position:static}.ct h2{margin-bottom:12px;font-size:40px}
+  .quem{margin-top:36px}.quem div{width:auto;flex:1}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio"><img src="logo.png" width="42" height="42" alt="">AB TEAM</a>
+  <nav aria-label="Partes do site"><a href="#treino-e-dieta">Treino e dieta</a><a href="#acompanhamento">Acompanhamento</a><a href="#antes-e-depois">Antes e depois</a></nav>
+  <a class="bt claro" href="https://form.jotform.com/263427839485068" target="_blank" rel="noopener">Comece aqui</a>
+</header>
+
+<main id="inicio">
+
+<section>
+  <div class="palco">
+    <div class="barra"><i></i><img class="treino" src="fotos/lado-treino.webp" width="526" height="680" alt="Anilha roxa com a marca AB TEAM na ponta de uma barra"><img class="dieta" src="fotos/lado-dieta.webp" width="452" height="680" alt="Na outra ponta da barra, um prato com arroz, feijão, ovo e repolho roxo"></div>
+    <img class="arthur" src="fotos/arthur.webp" width="840" height="642" alt="Arthur Barcelos sorrindo, com as mãos na cintura">
+  </div>
+  <div class="fala">
+    <h1>Evolua sem extremismos</h1>
+    <div><p>Consultoria online com treino de um lado, dieta do outro e eu no meio, te ajudando a equilibrar os dois.</p><a class="bt claro" href="https://form.jotform.com/263427839485068" target="_blank" rel="noopener">Quero evoluir</a></div>
+  </div>
+</section>
+
+<section class="frase"><div>
+  <h2>Aqui é arroz com feijão caprichado.</h2>
+  <p>Nada mirabolante: o treino e a dieta respeitam a sua rotina, miram no seu objetivo e não viram a sua vida do avesso.</p>
+</div></section>
+
+<section class="dois" id="treino-e-dieta">
+  <article class="t">
+    <img src="fotos/close-treino.webp" width="1400" height="744" loading="lazy" alt="Anilhas roxas da AB TEAM encaixadas na barra, vistas de perto">
+    <div class="tx"><h3>Treino</h3>
+      <dl>
+        <dt>Vídeo de cada exercício</dt><dd>Você vê o movimento antes de fazer. Ficou na dúvida? Me manda o seu que eu corrijo.</dd>
+        <dt>Cargas anotadas</dt><dd>Marque o peso e as repetições e veja o quanto subiu de uma semana para a outra.</dd>
+      </dl></div>
+  </article>
+  <article class="d">
+    <img src="fotos/close-dieta.webp" width="1400" height="744" loading="lazy" alt="Prato de arroz, feijão preto, ovo cozido e repolho roxo, visto de perto">
+    <div class="tx"><h3>Dieta</h3>
+      <dl>
+        <dt>Troca de alimentos</dt><dd>Acabou em casa ou você enjoou? A lista mostra o que pode entrar no lugar.</dd>
+        <dt>Compras da semana</dt><dd>Você vai ao mercado já sabendo quanto comprar de cada alimento para 7&nbsp;dias.</dd>
+      </dl></div>
+  </article>
+</section>
+
+<section class="eu" id="acompanhamento">
+  <h2>Eu fico a uma mensagem de distância</h2>
+  <div class="tres">
+    <div><figure><img src="fotos/fone-mensagem.webp" width="600" height="1000" loading="lazy" alt="Celular às 23:47 com uma mensagem do Arthur: Vi o seu vídeo! Desce um pouco mais devagar e me manda outro."></figure>
+      <h3>No WhatsApp</h3><p>Dúvida no treino, vontade de trocar uma refeição, dia que saiu do controle: me escreve. É comigo que você fala, e o suporte é 24&nbsp;horas.</p></div>
+    <div><figure><img src="fotos/fone-app.webp" width="600" height="1000" loading="lazy" alt="Celular com o aplicativo da AB TEAM: treino, dieta, vídeos, cargas, trocas, compras, comunidade e correção"></figure>
+      <h3>No aplicativo</h3><p>Só os alunos têm acesso. O seu treino e a sua dieta ficam lá, junto com os vídeos, as cargas, as trocas, as compras e a comunidade do time.</p></div>
+    <div><figure><img src="fotos/fone-chamada.webp" width="600" height="1000" loading="lazy" alt="Celular recebendo uma chamada de vídeo do Arthur Barcelos"></figure>
+      <h3>Por chamada</h3><p>Na primeira, eu te mostro o protocolo de ponta a ponta. Mudou de horário, de emprego ou estagnou? A gente conversa de novo e refaz o que precisar.</p></div>
+  </div>
+  <p class="nota">Telas ilustrativas.</p>
+</section>
+
+<section class="ev" id="antes-e-depois">
+  <div class="meio"><h2>Olha a diferença</h2><p>Role a anilha para o lado e compare o antes com o depois.</p></div>
+  <figure><div class="cp" style="--x:50"><img src="fotos/caso2-antes.jpg" width="1000" height="1333" loading="lazy" alt="Aluna antes da consultoria"><img class="dp" src="fotos/caso2-depois.jpg" width="1000" height="1333" loading="lazy" alt="A mesma aluna, uns 3 meses depois"><span class="an">Antes</span><span class="de">Depois</span><i></i><img class="roda" src="fotos/anilha.webp" width="256" height="256" alt=""><input id="caso-1" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, primeira aluna"></div><figcaption>Uns 3 meses de uma foto para a outra</figcaption></figure>
+  <figure><div class="cp" style="--x:50"><img src="fotos/caso1-antes.jpg" width="909" height="1212" loading="lazy" alt="Aluno antes da consultoria"><img class="dp" src="fotos/caso1-depois.jpg" width="1000" height="1333" loading="lazy" alt="O mesmo aluno, uns 6 meses depois, com o rosto desfocado"><span class="an">Antes</span><span class="de">Depois</span><i></i><img class="roda" src="fotos/anilha.webp" width="256" height="256" alt=""><input id="caso-2" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, segundo aluno"></div><figcaption>Uns 6 meses de uma foto para a outra</figcaption></figure>
+</section>
+
+<section class="ct" id="comecar">
+  <div class="cena">
+    <div class="barra"><i></i><img class="treino" src="fotos/lado-treino.webp" width="526" height="680" loading="lazy" alt=""><img class="dieta" src="fotos/lado-dieta.webp" width="452" height="680" loading="lazy" alt=""></div>
+    <h2 class="cha">Falta só você</h2>
+    <div class="cha baixo"><p>Conta no formulário o que você quer mudar e vem com a gente.</p><a class="bt claro" href="https://form.jotform.com/263427839485068" target="_blank" rel="noopener">Abrir o formulário</a></div>
+  </div>
+  <div class="quem">
+    <div><small>No treino</small><b>Angelo Gabriel Bins Felizardo</b><p>Personal trainer responsável<br>CREF 013802-G/ES</p></div>
+    <div><small>Na dieta</small><b>João Miguel Nunes Zouain</b><p>Nutricionista responsável<br>CRN 25100191</p></div>
+  </div>
+</section>
+
+<section class="wa" id="perguntar">
+  <div><h2>Quer perguntar alguma coisa antes?</h2><p>Escreve no meu WhatsApp do jeito que vier.</p></div>
+  <a class="bt claro" href="https://wa.me/5527997067652?text=Oi%2C%20Arthur!%20Vi%20o%20site%20e%20quero%20conversar%20sobre%20a%20consultoria." target="_blank" rel="noopener">Abrir o WhatsApp</a>
+</section>
+
+</main>
+<footer><span>AB TEAM, consultoria online de Arthur Barcelos</span><a href="https://www.instagram.com/art.barcelos" target="_blank" rel="noopener">@art.barcelos no Instagram</a></footer>
+
+<script>
+{
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('.cp').forEach(c => {
+    const i = c.querySelector('input'); let q = 0, x0, y0, vai;
+    const por = v => c.style.setProperty('--x', v);
+    i.addEventListener('input', () => { cancelAnimationFrame(q); por(i.value); });
+    const segue = e => { const r = c.getBoundingClientRect(), v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); i.value = v; por(v); };
+    c.addEventListener('pointerdown', e => { cancelAnimationFrame(q); c.setPointerCapture(e.pointerId); x0 = e.clientX; y0 = e.clientY; if (vai = e.pointerType === 'mouse') segue(e); });
+    c.addEventListener('pointermove', e => {
+      if (!e.buttons) return;
+      const dx = Math.abs(e.clientX - x0);
+      vai ||= dx > 5 && dx > Math.abs(e.clientY - y0); // rolar a página com o dedo em cima da foto não mexe na anilha
+      if (vai) segue(e);
+    });
+    c.addEventListener('click', segue);
+    if (calmo || !('IntersectionObserver' in window)) return;
+    // na primeira vez que aparece, a anilha rola sozinha para mostrar como funciona
+    const olho = new IntersectionObserver(e => {
+      if (!e[0].isIntersecting) return;
+      olho.disconnect();
+      const passos = [[50, 86, 900], [86, 14, 1500], [14, 50, 1000]]; let n = 0, t0 = 0;
+      const anda = t => {
+        t0 ||= t; const [a, b, d] = passos[n], k = Math.min(1, (t - t0) / d);
+        por(a + (b - a) * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2));
+        if (k === 1) { n++; t0 = t; if (n === passos.length) return; }
+        q = requestAnimationFrame(anda);
+      };
+      q = requestAnimationFrame(anda);
+    }, { threshold: .7 });
+    olho.observe(c);
+  });
+}
+</script>
+</body>
+</html>
