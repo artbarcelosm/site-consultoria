@@ -119,7 +119,8 @@ form .btn{gap:12px;box-shadow:0 14px 28px -12px var(--roxo)}
 .passo .aceite{display:flex;gap:14px;background:#fff;border:1px solid #dccdf3;border-radius:20px;padding:18px;font-weight:400;font-size:15.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 8px;cursor:pointer}
 .passo .aceite input{flex:none;width:24px;min-height:24px;height:24px;margin:1px 0 0;padding:0;accent-color:var(--roxo)}
 .link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;font-size:15px}
-.go .nota{font-size:13.5px;margin:16px auto 0;text-align:center;color:#5d4a7c;max-width:36ch}
+a.link{display:block;text-align:center}
+.btn:disabled{opacity:.6;cursor:wait}
 dialog{color-scheme:light;border:0;border-radius:28px;padding:clamp(22px,4vw,36px);width:min(520px,calc(100vw - 32px));color:var(--tinta);background:#fff}
 dialog::backdrop{background:#0c0716cc}
 .go dialog p{font-size:15.5px;margin:14px 0 0;max-width:none}
@@ -127,7 +128,7 @@ dialog .btn{width:100%;margin-top:22px}
 .go .passo p{font-size:15.5px;margin:0 0 8px;max-width:none}
 .passo input{display:block;width:100%;min-height:62px;padding:0 18px;font:400 18px Sora,sans-serif;color:var(--tinta);background:#fff;border:2px solid #cbb8ea;border-radius:18px}
 .passo input:focus{outline:4px solid #7208ff40;outline-offset:0;border-color:var(--roxo)}
-.go .erro{color:#b3123c;font-size:14.5px;margin:10px 0 0;min-height:24px}
+.go .erro{color:#b3123c;font-size:14.5px;margin:10px 0 14px;min-height:24px}
 form .btn{width:100%;min-height:60px;margin-top:auto}
 
 .faq{background:var(--claro);color:var(--tinta)}
@@ -213,13 +214,18 @@ footer .logo{color:#fff}
   <div class="passo" id="passo"></div>
   <p class="erro" id="erro" role="alert"></p>
   <button class="btn" id="segue"><span id="rotulo">Começar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <a class="btn" id="enviar" target="_blank" rel="noopener" href="https://wa.me/5527997067652" hidden>Enviar</a>
-  <p class="nota" id="nota" hidden>Abre o WhatsApp com suas respostas prontas. É só tocar em enviar lá.</p>
+  <button class="btn" id="enviar" hidden>Enviar</button>
+  <a class="link" id="reserva" target="_blank" rel="noopener" href="https://wa.me/5527997067652" hidden>Enviar minhas respostas pelo WhatsApp</a>
+ </form>
+ <!-- Cópia estática: é por ela que o Netlify reconhece o formulário e guarda as respostas -->
+ <form name="interesse" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="subject" value="Novo interessado na AB TEAM">
+  <input name="nome"><input name="whatsapp"><input name="email" type="email"><input name="instagram"><input name="autorizacao"><input name="bot-field">
  </form>
  <dialog id="priv" aria-labelledby="privt"><h3 id="privt">Política de Privacidade</h3>
   <p><b>O que pedimos:</b> nome, WhatsApp, Instagram e, se você quiser, e-mail.</p>
   <p><b>Para quê:</b> só para Arthur Barcelos, da AB TEAM, conversar com você sobre a consultoria.</p>
-  <p><b>Onde ficam:</b> este site não armazena suas respostas. Elas chegam à AB TEAM na mensagem que você envia pelo WhatsApp.</p>
+  <p><b>Onde ficam:</b> no painel da AB TEAM no Netlify, o serviço que hospeda este site.</p>
   <p><b>Seus direitos:</b> você pode pedir para ver, corrigir ou apagar seus dados pelo WhatsApp (27) 99706-7652.</p>
   <button type="button" class="btn" id="fecha">Entendi</button></dialog>
 </div></section>
@@ -273,31 +279,45 @@ const perguntas=[
  {id:'email',t:'E o seu e-mail?',ajuda:'Opcional.',dica:'voce@email.com',tipo:'email',ac:'email',rot:'E-mail',opcional:true,erro:v=>!v||/^\S+@\S+\.\S+$/.test(v)?'':'Confira o e-mail ou deixe em branco.'},
  {id:'insta',t:'Qual o seu Instagram?',dica:'@seuperfil',tipo:'text',ac:'off',rot:'Instagram',erro:v=>v?'':'Escreva seu Instagram para continuar.'}];
 const hot=window.claude?.hot, total=perguntas.length+1;
-let passo=0, resp={}, aceito=false;
+let passo=0, resp={}, aceito=false, quem='';
 const guarda=()=>hot?.snapshot?.(()=>({passo,resp,aceito}));
 const mostra=foco=>{
  const p=perguntas[passo-1], fim=passo===total, cx=$('passo');
- $('erro').textContent='';$('volta').style.visibility=passo?'visible':'hidden';
- $('barra').style.width=passo/total*100+'%';$('conta').textContent=passo?passo+'/'+total:'';
+ $('erro').textContent='';$('volta').style.visibility=passo&&passo<=total?'visible':'hidden';
+ $('barra').style.width=Math.min(passo/total,1)*100+'%';$('conta').textContent=passo&&passo<=total?passo+'/'+total:'';
  if(!passo)cx.innerHTML='<span class="selo">Arthur Barcelos</span><h3>Formulário de interesse</h3><div class="fichas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Menos de 1 minuto</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Seus dados protegidos</span></div>';
+ else if(passo>total){cx.innerHTML='<h3 tabindex="-1">Recebido, <span id="quem"></span>!</h3><p class="ajuda" style="margin-top:0">Suas respostas chegaram. Vou te chamar no WhatsApp que você informou.</p>';$('quem').textContent=quem}
  else if(fim){
   cx.innerHTML='<h3>Tudo certo, <span id="quem"></span>!</h3><label class="aceite" for="aceite"><input type="checkbox" id="aceite"><span>Autorizo Arthur Barcelos, da AB TEAM, a entrar em contato comigo por WhatsApp e e-mail e a guardar estas respostas só para esse fim.</span></label><button type="button" class="link" id="abrePriv">Política de Privacidade</button>';
   $('quem').textContent=resp.nome.split(/\s+/)[0];$('aceite').checked=aceito;
   $('aceite').onchange=e=>{aceito=e.target.checked;$('erro').textContent='';guarda()};
   $('abrePriv').onclick=()=>$('priv').showModal();
-  $('enviar').href='https://wa.me/5527997067652?text='+encodeURIComponent('Olá, Arthur! Preenchi o formulário da AB TEAM.\n'+perguntas.filter(q=>resp[q.id]).map(q=>q.rot+': '+resp[q.id]).join('\n')+'\nAutorizo o contato por WhatsApp e e-mail.')}
+  $('reserva').href='https://wa.me/5527997067652?text='+encodeURIComponent('Olá, Arthur! Preenchi o formulário da AB TEAM.\n'+perguntas.filter(q=>resp[q.id]).map(q=>q.rot+': '+resp[q.id]).join('\n')+'\nAutorizo o contato por WhatsApp e e-mail.')}
  else{cx.innerHTML=`<label for="${p.id}">${p.t}</label>${p.ajuda?`<p class="ajuda" id="ajuda">${p.ajuda}</p>`:''}<input id="${p.id}" type="${p.tipo}" autocomplete="${p.ac}" placeholder="${p.dica}"${p.ajuda?' aria-describedby="ajuda"':''}>`;$(p.id).value=resp[p.id]||''}
- $('segue').hidden=fim;$('rotulo').textContent=passo?'Continuar':'Começar';$('enviar').hidden=$('nota').hidden=!fim;
+ $('segue').hidden=passo>=total;$('reserva').hidden=true;$('rotulo').textContent=passo?'Continuar':'Começar';$('enviar').hidden=!fim;
  cx.style.animation='none';cx.offsetWidth;cx.style.animation='';
- if(foco)(cx.querySelector('input')||$('segue')).focus({preventScroll:true});
+ if(foco)(cx.querySelector('input,[tabindex]')||$('segue')).focus({preventScroll:true});
 };
 const vai=n=>{passo=n;mostra(true);guarda()};
 $('form').onsubmit=e=>{e.preventDefault();const p=perguntas[passo-1];
- if(passo===total)return;
+ if(passo>=total){if(passo===total)envia();return}
  if(p){resp[p.id]=$(p.id).value.trim();const m=p.erro(resp[p.id]);if(m){$('erro').textContent=m;$(p.id).focus();return}}
  vai(passo+1)};
 $('passo').addEventListener('input',e=>{if(e.target.id==='aceite')return;resp[e.target.id]=e.target.value;$('erro').textContent='';guarda()});
-$('enviar').onclick=e=>{if(!aceito){e.preventDefault();$('erro').textContent='Marque a autorização para enviar.';$('aceite').focus()}};
+const envia=async()=>{
+ if($('enviar').disabled)return;
+ if(!aceito){$('erro').textContent='Marque a autorização para enviar.';$('aceite').focus();return}
+ $('enviar').disabled=true;$('enviar').textContent='Enviando…';$('erro').textContent='';
+ const previa=/claude|anthropic/.test(location.hostname);
+ let ok=false;
+ if(!previa)try{
+  const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:AbortSignal.timeout(15000),
+   body:new URLSearchParams({'form-name':'interesse',subject:'Novo interessado na AB TEAM',nome:resp.nome,whatsapp:resp.whats,email:resp.email||'',instagram:resp.insta,autorizacao:'Sim','bot-field':''})});
+  ok=r.ok}catch{}
+ $('enviar').disabled=false;$('enviar').textContent='Enviar';
+ if(ok){quem=resp.nome.split(/\s+/)[0];resp={};aceito=false;vai(total+1)}
+ else{$('erro').textContent=previa?'Esta é uma prévia: o envio funciona no site publicado.':'Não deu para enviar agora. Tente de novo ou use o WhatsApp.';$('reserva').hidden=false}
+};
 $('volta').onclick=()=>vai(Math.max(0,passo-1));
 $('fecha').onclick=()=>$('priv').close();
 const inicia=d=>{if(d?.resp){resp=d.resp;aceito=!!d.aceito;const falta=perguntas.findIndex(q=>q.erro((resp[q.id]||'').trim()));passo=Math.min(d.passo|0,falta<0?total:falta+1)}mostra(false)};
