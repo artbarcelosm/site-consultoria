@@ -65,9 +65,14 @@ h1 span{display:inline-block;animation:sobe .8s var(--e) both;animation-delay:ca
 .card p{color:var(--sub)}
 .art{margin-top:auto;padding-top:22px}
 .sem{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
-.sem button{background:none;border:0;padding:0;font-size:13px}
-.sem i{display:block;height:clamp(76px,8vw,112px);border-radius:12px;margin-bottom:6px;background:linear-gradient(0deg,var(--roxo) 50%,var(--low) 50%) 0 0/100% 200%;transition:background-position .5s var(--e)}
-.sem [aria-pressed=true] i{background-position:0 100%}
+.sem div{text-align:center;font-size:13px;font-weight:600}
+.sem i{display:block;position:relative;overflow:hidden;height:clamp(84px,9vw,120px);border-radius:12px;margin-bottom:7px;background:var(--low)}
+.sem i::after{content:"";position:absolute;inset:0;border-radius:12px;background:var(--roxo);transform:translateY(102%);transition:transform .7s var(--e);transition-delay:calc(var(--i)*60ms)}
+.sem .t i::after{transform:none}
+.chave{display:flex;gap:18px;font-size:13px;margin-top:14px}
+.chave span{display:flex;align-items:center;gap:7px}
+.chave span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--low)}
+.chave span:first-child::before{background:var(--roxo)}
 .card svg.cv{display:block;width:100%;height:auto;fill:none;stroke-width:12;stroke-linecap:round}
 .cv text{fill:#fff;stroke:none;font:600 17px Sora,sans-serif}
 .cv .p{stroke-dasharray:1;animation:risca 5s ease-in-out infinite}
@@ -162,9 +167,9 @@ footer .logo{color:#fff}
 <div class="faixa" aria-hidden="true"><div id="faixa"></div></div>
 
 <section id="como"><div class="in">
- <h2 class="mv">Como funciona</h2>
+ <h2 class="mv">Como funciona?</h2>
  <div class="grid">
-  <article class="card mv"><h3>Cabe na sua semana</h3><p>Seus dias de treino respeitam trabalho, estudos e o tempo que você realmente tem. Toque nos dias e monte a sua.</p><div class="art sem" id="sem"></div></article>
+  <article class="card mv"><h3>Feito pra sua vida</h3><p>Dieta e treino montados para sua rotina e preferências, e ao mesmo tempo te trazendo resultados!</p><div class="art" role="img" aria-label="Exemplos de semana: os dias de treino e descanso mudam conforme a rotina"><div class="sem" id="sem"></div><div class="chave"><span>Treino</span><span>Descanso</span></div></div></article>
   <article class="card l mv"><h3>Acompanhamento e ajustes</h3><p>Se você tiver alguma dificuldade, ou estagnar seu físico, ajustamos seu protocolo para que continue evoluindo.</p>
    <div class="art"><svg class="cv" viewBox="0 0 640 220" role="img" aria-label="Ilustração: a evolução estagna e volta a evoluir depois do ajuste"><path stroke="#d9c6ff" d="M12 196C80 190 120 128 190 122H330"/><path class="p" pathLength="1" stroke="#7208ff" d="M330 122C430 122 540 104 624 24"/><circle cx="330" cy="122" r="15" fill="#fff"/><text x="182" y="98">Estagnou</text><text x="330" y="170" text-anchor="middle">Ajuste</text><text x="530" y="36" text-anchor="end">Volta a evoluir</text></svg></div></article>
   <article class="card l app mv"><div><h3>Aplicativo exclusivo AB TEAM</h3><ul><li>Sua dieta e as opções de troca</li><li>Registro de treinos e cargas</li><li>Vídeos de execução</li><li>Correção de exercícios</li><li>Lista de compras</li></ul></div>
@@ -222,8 +227,11 @@ const h=$('titulo');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span style
 $('faixa').innerHTML=['Treino','Dieta','Chamada de vídeo','Ajustes','Aplicativo próprio','Lista de compras','Correção de exercícios'].map(x=>`<span>${x}</span>`).join('').repeat(4);
 $('onda').innerHTML=Array.from({length:8},(_,i)=>`<i style="--i:${i*i%5}"></i>`).join('');
 
-$('sem').innerHTML=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((d,i)=>`<button aria-pressed="${[0,1,3,4].includes(i)}"><i></i>${d}</button>`).join('');
-$('sem').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};
+// semana que muda sozinha: 1 = treino, 0 = descanso, de segunda a domingo
+const semanas=['1101100','1010100','1110110','0110101'];
+$('sem').innerHTML=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].map((d,i)=>`<div style="--i:${i}"><i></i>${d}</div>`).join('');
+let qual=0;
+const semana=()=>{[...$('sem').children].forEach((d,i)=>d.classList.toggle('t',semanas[qual%semanas.length][i]==='1'));qual++};semana();
 
 const telas={T:[['Agachamento','60 kg'],['Leg press','120 kg'],['Cadeira extensora','35 kg'],['Panturrilha','40 kg']],D:[['Café da manhã','7h30'],['Almoço','12h30'],['Lanche','16h'],['Jantar','20h30']]};
 let n=0;
@@ -234,6 +242,7 @@ $('abaT').onclick=()=>abre('T');$('abaD').onclick=()=>abre('D');abre('T');
 const vigia=new IntersectionObserver(([x])=>$('zap').classList.toggle('some',x.isIntersecting),{threshold:.3});vigia.observe($('ficha'));
 if(!calmo){
  setInterval(()=>{if(!document.hidden)foca()},1600);
+ setInterval(()=>{if(!document.hidden)semana()},2600);
  const olho=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('pre');olho.unobserve(x.target)}}),{threshold:.1});
  document.querySelectorAll('.mv').forEach(m=>{if(m.getBoundingClientRect().top>innerHeight){m.classList.add('pre');olho.observe(m)}});
 }
