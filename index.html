@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AB TEAM consultoria online</title>
-<meta name="claude:search" content="Landing page da AB TEAM, consultoria online de treino e nutrição. Explica o acompanhamento, mostra o aplicativo, os espaços de antes e depois e as perguntas frequentes, e monta uma mensagem de WhatsApp a partir de um formulário. Visual escuro com roxo vivo, títulos em letra larga e animações.">
+<meta name="claude:search" content="Landing page da AB TEAM, consultoria online de treino e nutrição. Explica o acompanhamento, mostra o aplicativo, os espaços de antes e depois e as perguntas frequentes, com botões para o formulário e o WhatsApp. Visual escuro com roxo vivo, títulos em letra larga e animações.">
 <meta name="description" content="Treino e dieta individualizados, aplicativo próprio e acompanhamento de perto.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="logo.png">
@@ -99,37 +99,11 @@ figcaption{font-weight:600;font-size:20px;margin-top:14px}
 .go .in{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;align-items:center}
 .go h2{font-size:clamp(46px,7.6vw,104px);line-height:1}
 .go p{font-size:clamp(17px,1.6vw,20px);margin-top:22px;max-width:32ch}
-form{color-scheme:light;background:var(--claro);color:var(--tinta);border-radius:30px;padding:clamp(20px,2.6vw,34px)}
-form{display:flex;flex-direction:column;min-height:400px}
-[hidden]{display:none!important}
-.topo{display:flex;align-items:center;gap:10px;margin-bottom:26px}
-.topo button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
-.topo svg{width:20px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.barra{flex:1;height:7px;border-radius:9px;background:#e4d8f6;overflow:hidden}
-.barra i{display:block;height:100%;width:0;border-radius:9px;background:var(--roxo);transition:width .5s var(--e)}
-.topo span{width:30px;text-align:right;font-size:13.5px}
-.passo{animation:entra .4s var(--e) both}
-.passo h3,.passo label{display:block;font-weight:600;font-size:clamp(25px,2.7vw,35px);line-height:1.12;letter-spacing:-.045em;margin-bottom:18px}
-.passo .selo{display:inline-block;background:#e4d3ff;color:#4f05b3;font-weight:600;font-size:14.5px;border-radius:99px;padding:6px 15px;margin-bottom:18px}
-.fichas{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:20px}
-.fichas span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #dccdf3;border-radius:99px;padding:7px 15px;font-size:14px}
-.fichas svg,form .btn svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-form .btn{gap:12px;box-shadow:0 14px 28px -12px var(--roxo)}
-.go .passo .ajuda{color:#5d4a7c;font-size:16.5px;margin:-8px 0 18px}
-.passo .aceite{display:flex;gap:14px;background:#fff;border:1px solid #dccdf3;border-radius:20px;padding:18px;font-weight:400;font-size:15.5px;line-height:1.55;letter-spacing:-.01em;margin:0 0 8px;cursor:pointer}
-.passo .aceite input{flex:none;width:24px;min-height:24px;height:24px;margin:1px 0 0;padding:0;accent-color:var(--roxo)}
-.link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;font-size:15px}
-a.link{display:block;text-align:center}
-.btn:disabled{opacity:.6;cursor:wait}
-dialog{color-scheme:light;border:0;border-radius:28px;padding:clamp(22px,4vw,36px);width:min(520px,calc(100vw - 32px));color:var(--tinta);background:#fff}
-dialog::backdrop{background:#0c0716cc}
-.go dialog p{font-size:15.5px;margin:14px 0 0;max-width:none}
-dialog .btn{width:100%;margin-top:22px}
-.go .passo p{font-size:15.5px;margin:0 0 8px;max-width:none}
-.passo input{display:block;width:100%;min-height:62px;padding:0 18px;font:400 18px Sora,sans-serif;color:var(--tinta);background:#fff;border:2px solid #cbb8ea;border-radius:18px}
-.passo input:focus{outline:4px solid #7208ff40;outline-offset:0;border-color:var(--roxo)}
-.go .erro{color:#b3123c;font-size:14.5px;margin:10px 0 14px;min-height:24px}
-form .btn{width:100%;min-height:60px;margin-top:auto}
+.ficha{background:var(--claro);color:var(--tinta);border-radius:30px;padding:clamp(26px,3.4vw,46px)}
+.ficha h3{font-size:clamp(28px,3vw,40px)}
+.go .ficha p{font-size:17px;margin:14px 0 30px;color:#5d4a7c;max-width:36ch}
+.ficha .btn{width:100%;min-height:62px;gap:12px;box-shadow:0 14px 28px -12px var(--roxo)}
+.ficha svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .faq{background:var(--claro);color:var(--tinta)}
 .faq .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px 64px}
@@ -150,7 +124,6 @@ footer .logo{color:#fff}
 .zap svg{width:29px;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
 .mv{transition:transform .9s var(--e)}.mv.pre{transform:translateY(54px)}
 
-@keyframes entra{from{transform:translateX(26px);opacity:0}}
 @keyframes sobe{from{transform:translateY(60px);opacity:0}}
 @keyframes disco{from{transform:scale(.3)}}
 @keyframes anda{to{transform:translateX(-50%)}}
@@ -209,25 +182,11 @@ footer .logo{color:#fff}
 
 <section class="go" id="comece"><div class="in">
  <div><h2>Dê o primeiro passo</h2><p>Preencha o formulário para entrar no time e evoluir seu físico.</p></div>
- <form id="form" novalidate>
-  <div class="topo"><button type="button" id="volta" aria-label="Voltar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="barra"><i id="barra"></i></div><span id="conta" aria-live="polite"></span></div>
-  <div class="passo" id="passo"></div>
-  <p class="erro" id="erro" role="alert"></p>
-  <button class="btn" id="segue"><span id="rotulo">Começar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  <button class="btn" id="enviar" hidden>Enviar</button>
-  <a class="link" id="reserva" target="_blank" rel="noopener" href="https://wa.me/5527997067652" hidden>Enviar minhas respostas pelo WhatsApp</a>
- </form>
- <!-- Cópia estática: é por ela que o Netlify reconhece o formulário e guarda as respostas -->
- <form name="interesse" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-  <input type="hidden" name="subject" value="Novo interessado na AB TEAM">
-  <input name="nome"><input name="whatsapp"><input name="email" type="email"><input name="instagram"><input name="autorizacao"><input name="bot-field">
- </form>
- <dialog id="priv" aria-labelledby="privt"><h3 id="privt">Política de Privacidade</h3>
-  <p><b>O que pedimos:</b> nome, WhatsApp, Instagram e, se você quiser, e-mail.</p>
-  <p><b>Para quê:</b> só para Arthur Barcelos, da AB TEAM, conversar com você sobre a consultoria.</p>
-  <p><b>Onde ficam:</b> no painel da AB TEAM no Netlify, o serviço que hospeda este site.</p>
-  <p><b>Seus direitos:</b> você pode pedir para ver, corrigir ou apagar seus dados pelo WhatsApp (27) 99706-7652.</p>
-  <button type="button" class="btn" id="fecha">Entendi</button></dialog>
+ <div class="ficha" id="ficha">
+  <h3>Formulário de interesse</h3>
+  <p>As perguntas são para eu entender seu objetivo e como posso te ajudar.</p>
+  <a class="btn" target="_blank" rel="noopener" href="https://form.jotform.com/263427839485068">Preencher formulário <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+ </div>
 </div></section>
 
 <section class="faq" id="perguntas"><div class="in">
@@ -272,58 +231,7 @@ const abre=k=>{$('abaT').setAttribute('aria-pressed',k==='T');$('abaD').setAttri
 const foca=()=>{[...$('tela').children].forEach((l,i)=>l.classList.toggle('on',i===n%4));n++};
 $('abaT').onclick=()=>abre('T');$('abaD').onclick=()=>abre('D');abre('T');
 
-// FORMULÁRIO: uma pergunta por vez. Para mudar as perguntas, edite esta lista.
-const perguntas=[
- {id:'nome',t:'Como você se chama?',dica:'Seu nome',tipo:'text',ac:'name',rot:'Nome',erro:v=>v?'':'Escreva seu nome para continuar.'},
- {id:'whats',t:'Qual o seu WhatsApp?',ajuda:'Com DDD. É por lá que vamos conversar.',dica:'(27) 99999-9999',tipo:'tel',ac:'tel-national',rot:'WhatsApp',erro:v=>/^(55)?[1-9]\d{9,10}$/.test(v.replace(/\D/g,''))?'':'Confira o número, com DDD.'},
- {id:'email',t:'E o seu e-mail?',ajuda:'Opcional.',dica:'voce@email.com',tipo:'email',ac:'email',rot:'E-mail',opcional:true,erro:v=>!v||/^\S+@\S+\.\S+$/.test(v)?'':'Confira o e-mail ou deixe em branco.'},
- {id:'insta',t:'Qual o seu Instagram?',dica:'@seuperfil',tipo:'text',ac:'off',rot:'Instagram',erro:v=>v?'':'Escreva seu Instagram para continuar.'}];
-const hot=window.claude?.hot, total=perguntas.length+1;
-let passo=0, resp={}, aceito=false, quem='';
-const guarda=()=>hot?.snapshot?.(()=>({passo,resp,aceito}));
-const mostra=foco=>{
- const p=perguntas[passo-1], fim=passo===total, cx=$('passo');
- $('erro').textContent='';$('volta').style.visibility=passo&&passo<=total?'visible':'hidden';
- $('barra').style.width=Math.min(passo/total,1)*100+'%';$('conta').textContent=passo&&passo<=total?passo+'/'+total:'';
- if(!passo)cx.innerHTML='<span class="selo">Arthur Barcelos</span><h3>Formulário de interesse</h3><div class="fichas"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Menos de 1 minuto</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Seus dados protegidos</span></div>';
- else if(passo>total){cx.innerHTML='<h3 tabindex="-1">Recebido, <span id="quem"></span>!</h3><p class="ajuda" style="margin-top:0">Suas respostas chegaram. Vou te chamar no WhatsApp que você informou.</p>';$('quem').textContent=quem}
- else if(fim){
-  cx.innerHTML='<h3>Tudo certo, <span id="quem"></span>!</h3><label class="aceite" for="aceite"><input type="checkbox" id="aceite"><span>Autorizo Arthur Barcelos, da AB TEAM, a entrar em contato comigo por WhatsApp e e-mail e a guardar estas respostas só para esse fim.</span></label><button type="button" class="link" id="abrePriv">Política de Privacidade</button>';
-  $('quem').textContent=resp.nome.split(/\s+/)[0];$('aceite').checked=aceito;
-  $('aceite').onchange=e=>{aceito=e.target.checked;$('erro').textContent='';guarda()};
-  $('abrePriv').onclick=()=>$('priv').showModal();
-  $('reserva').href='https://wa.me/5527997067652?text='+encodeURIComponent('Olá, Arthur! Preenchi o formulário da AB TEAM.\n'+perguntas.filter(q=>resp[q.id]).map(q=>q.rot+': '+resp[q.id]).join('\n')+'\nAutorizo o contato por WhatsApp e e-mail.')}
- else{cx.innerHTML=`<label for="${p.id}">${p.t}</label>${p.ajuda?`<p class="ajuda" id="ajuda">${p.ajuda}</p>`:''}<input id="${p.id}" type="${p.tipo}" autocomplete="${p.ac}" placeholder="${p.dica}"${p.ajuda?' aria-describedby="ajuda"':''}>`;$(p.id).value=resp[p.id]||''}
- $('segue').hidden=passo>=total;$('reserva').hidden=true;$('rotulo').textContent=passo?'Continuar':'Começar';$('enviar').hidden=!fim;
- cx.style.animation='none';cx.offsetWidth;cx.style.animation='';
- if(foco)(cx.querySelector('input,[tabindex]')||$('segue')).focus({preventScroll:true});
-};
-const vai=n=>{passo=n;mostra(true);guarda()};
-$('form').onsubmit=e=>{e.preventDefault();const p=perguntas[passo-1];
- if(passo>=total){if(passo===total)envia();return}
- if(p){resp[p.id]=$(p.id).value.trim();const m=p.erro(resp[p.id]);if(m){$('erro').textContent=m;$(p.id).focus();return}}
- vai(passo+1)};
-$('passo').addEventListener('input',e=>{if(e.target.id==='aceite')return;resp[e.target.id]=e.target.value;$('erro').textContent='';guarda()});
-const envia=async()=>{
- if($('enviar').disabled)return;
- if(!aceito){$('erro').textContent='Marque a autorização para enviar.';$('aceite').focus();return}
- $('enviar').disabled=true;$('enviar').textContent='Enviando…';$('erro').textContent='';
- const previa=/claude|anthropic/.test(location.hostname);
- let ok=false;
- if(!previa)try{
-  const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:AbortSignal.timeout(15000),
-   body:new URLSearchParams({'form-name':'interesse',subject:'Novo interessado na AB TEAM',nome:resp.nome,whatsapp:resp.whats,email:resp.email||'',instagram:resp.insta,autorizacao:'Sim','bot-field':''})});
-  ok=r.ok}catch{}
- $('enviar').disabled=false;$('enviar').textContent='Enviar';
- if(ok){quem=resp.nome.split(/\s+/)[0];resp={};aceito=false;vai(total+1)}
- else{$('erro').textContent=previa?'Esta é uma prévia: o envio funciona no site publicado.':'Não deu para enviar agora. Tente de novo ou use o WhatsApp.';$('reserva').hidden=false}
-};
-$('volta').onclick=()=>vai(Math.max(0,passo-1));
-$('fecha').onclick=()=>$('priv').close();
-const inicia=d=>{if(d?.resp){resp=d.resp;aceito=!!d.aceito;const falta=perguntas.findIndex(q=>q.erro((resp[q.id]||'').trim()));passo=Math.min(d.passo|0,falta<0?total:falta+1)}mostra(false)};
-mostra(false);hot?.ready?hot.ready(inicia):hot?.data&&inicia(hot.data);
-
-const vigia=new IntersectionObserver(([x])=>$('zap').classList.toggle('some',x.isIntersecting),{threshold:.3});vigia.observe($('form'));
+const vigia=new IntersectionObserver(([x])=>$('zap').classList.toggle('some',x.isIntersecting),{threshold:.3});vigia.observe($('ficha'));
 if(!calmo){
  setInterval(()=>{if(!document.hidden)foca()},1600);
  const olho=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.remove('pre');olho.unobserve(x.target)}}),{threshold:.1});
