@@ -1,2 +1,3 @@
-# Fotos de alunos ficam fora do repositório público
-fotos/
+# Fotos de pessoas ficam fora do repositório público (a anilha é imagem 3D)
+fotos/*
+!fotos/anilha.webp

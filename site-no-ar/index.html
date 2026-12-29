@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AB TEAM, consultoria online</title>
-<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e dieta de Arthur Barcelos, com a frase Evolua sem extremismos. Explica como a consultoria é na prática, em quatro quadros com desenhos e legendas, mostra resultados de alunos e termina no convite para preencher o formulário. Visual roxo, branco e preto. Página de apresentação, landing page.">
+<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e dieta de Arthur Barcelos, com a frase Evolua sem extremismos. Explica como a consultoria é na prática, em quatro quadros com desenhos e legendas, mostra o antes e depois de alunos em fotos que se arrasta para os lados e termina no convite para preencher o formulário. Visual roxo, branco e preto. Página de apresentação, landing page.">
 <meta name="description" content="Evolua sem extremismos. Consultoria online de treino e dieta com Arthur Barcelos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#7208ff">
@@ -53,14 +53,21 @@ nav{display:flex;gap:30px}nav a{display:inline-flex;align-items:center;min-heigh
 
 /* resultados */
 .rs{background:var(--k);color:#fff}
-.rs h2{margin-bottom:clamp(44px,5vw,72px)}
-.cs{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-.cs>div{display:grid;grid-template-columns:1fr 104px 1.42fr;align-items:center}
-.cs figure{position:relative}.cs img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-.cs figcaption{position:absolute;left:0;bottom:0;padding:10px 28px 9px 14px;font-size:22px;line-height:1;background:#fff;color:var(--r);clip-path:polygon(0 0,calc(100% - 16px) 0,100% 100%,0 100%)}
-.cs figure+p+figure figcaption{background:var(--r);color:#fff}
-.tm{text-align:center;line-height:1}.tm b{display:block;font-size:76px;line-height:.8;margin-bottom:24px}.tm small{display:block;font-size:16px;margin-bottom:10px}.tm span{display:block;font-size:19px;font-weight:600}
-.cs .o2{object-position:50% 22%}
+.rs .in{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(24px,3vw,48px);align-items:center}
+.rs .in p{margin-top:18px;max-width:20em;color:#cfcbd6}
+/* antes e depois: arraste a anilha para os lados */
+.cp{position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:26px;background:#d8c6f7;isolation:isolate;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cp>*{pointer-events:none}
+.cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cp .dp{clip-path:inset(0 0 0 calc(var(--x)*1%))}
+.cp i{position:absolute;top:0;bottom:0;left:calc(var(--x)*1%);width:6px;margin-left:-3px;background:linear-gradient(90deg,#77728a,#fff 45%,#a49fb4)}
+.cp .roda{inset:auto;left:calc(var(--x)*1%);bottom:14px;width:84px;height:84px;margin-left:-42px;rotate:calc((var(--x) - 50)*4.600deg);filter:drop-shadow(0 6px 10px #0006)}
+.cp span{position:absolute;top:14px;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:700;background:#fff;color:var(--k)}
+.cp .an{left:14px;opacity:calc((var(--x) - 12)/14)}
+.cp .de{right:14px;background:var(--r);color:#fff;opacity:calc((88 - var(--x))/14)}
+.cp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.cp:has(:focus-visible){outline:3px solid #fff;outline-offset:4px}
+.rs figcaption{margin-top:14px;text-align:center;text-wrap:balance;font-weight:600}
 
 /* na prática: cada quadro tem um texto e um desenho com legenda */
 .pt{padding-block:clamp(48px,4.4vw,72px)}
@@ -111,10 +118,7 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:s
 
 
 @media(max-width:1099px){.pr{grid-template-columns:1fr 1fr}.pr .ap{grid-area:auto/1/auto/3;display:grid;grid-template-columns:1fr 350px;gap:0 32px}.ap h3{align-self:end}.ap>p{align-self:start}.pr .ap .ce{grid-area:1/2/3/3;margin-top:0}}
-@media(max-width:1079px){
- .cs{gap:40px}.cs>div{grid-template-columns:1fr 84px 1.42fr}.tm b{font-size:58px}
-}
-@media(max-width:1023px){.cs{grid-template-columns:1fr;gap:72px}.cs>div{grid-template-columns:1fr 130px 1.3fr}.tm b{font-size:92px}}
+@media(max-width:1023px){.rs .in{grid-template-columns:1fr 1fr}.rs .in>div{grid-column:1/3}.rs .in p{max-width:none}}
 @media(max-width:1023px){
  .ab{height:auto;min-height:0}
  header{height:72px;gap:28px}.mk{font-size:18px}.mk img{width:40px;height:40px}
@@ -124,9 +128,7 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:s
 }
 @media(max-width:699px){
  body{font-size:17px}nav{display:none}.tx .bt,.fi .bt,.du .bt{width:100%}.bt{padding:0 24px}header .bt{min-height:44px;padding:0 24px;font-size:15px}
- .cs>div{grid-template-columns:repeat(12,1fr);align-items:center}
- .cs figure{grid-area:1/1/2/8}.cs .tm{grid-area:1/8/2/13;padding-left:22px}.cs figure+p+figure{grid-area:2/5/3/13;margin-top:-34px}
- .tm b{font-size:80px}
+ .rs .in{grid-template-columns:1fr;gap:34px}.rs .in>div{grid-column:auto}.rs figure{width:100%;max-width:400px;margin-inline:auto}
  .pr{grid-template-columns:1fr;gap:14px}.pr .ac,.pr .ap{grid-column:auto}.pr .ap{display:flex}.ap h3{align-self:start}.pr>li{padding:26px 22px}.pr>li>p{margin-bottom:22px}
  .ac ol{grid-template-columns:1fr;gap:22px}.ac ol::before{left:25px;right:auto;top:20px;bottom:60px;width:6px;height:auto}.ac li{padding:2px 0 0 72px}.ac li svg{position:absolute;left:0;top:0}.ac li b{margin-top:0}
 }
@@ -153,11 +155,9 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:s
 </div></section>
 
 <section class="rs" id="alunos"><div class="in">
- <h2>Algumas evoluções</h2>
- <div class="cs">
-  <div><figure><img src="fotos/caso2-antes.jpg" width="1000" height="1333" alt="Aluna no começo do trabalho"><figcaption class="big">Antes</figcaption></figure><p class="tm"><small>uns</small><b class="big">3</b><span>meses</span></p><figure><img src="fotos/caso2-depois.jpg" width="1000" height="1333" alt="A mesma aluna uns 3 meses depois"><figcaption class="big">Depois</figcaption></figure></div>
-  <div><figure><img src="fotos/caso1-antes.jpg" width="909" height="1212" alt="Aluno no começo do trabalho"><figcaption class="big">Antes</figcaption></figure><p class="tm"><small>uns</small><b class="big">6</b><span>meses</span></p><figure><img class="o2" src="fotos/caso1-depois.jpg" width="1000" height="1333" alt="O mesmo aluno uns 6 meses depois, com o rosto desfocado"><figcaption class="big">Depois</figcaption></figure></div>
- </div>
+ <div><h2>Algumas evoluções</h2><p>Arraste para o lado e veja o antes e o depois.</p></div>
+ <figure><div class="cp" style="--x:50"><img src="fotos/caso2-antes.jpg" width="1000" height="1333" loading="lazy" alt="Aluna antes da consultoria"><img class="dp" src="fotos/caso2-depois.jpg" width="1000" height="1333" loading="lazy" alt="A mesma aluna, uns 3 meses depois"><span class="an">Antes</span><span class="de">Depois</span><i></i><img class="roda" src="fotos/anilha.webp" width="256" height="256" alt=""><input id="caso-1" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, primeira aluna"></div><figcaption>Uns 3 meses de uma foto para a outra</figcaption></figure>
+ <figure><div class="cp" style="--x:50"><img src="fotos/caso1-antes.jpg" width="909" height="1212" loading="lazy" alt="Aluno antes da consultoria"><img class="dp" src="fotos/caso1-depois.jpg" width="1000" height="1333" loading="lazy" alt="O mesmo aluno, uns 6 meses depois, com o rosto desfocado"><span class="an">Antes</span><span class="de">Depois</span><i></i><img class="roda" src="fotos/anilha.webp" width="256" height="256" alt=""><input id="caso-2" type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois, segundo aluno"></div><figcaption>Uns 6 meses de uma foto para a outra</figcaption></figure>
 </div></section>
 
 <section class="fi"><div class="in">
@@ -172,5 +172,39 @@ footer{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:s
 </section>
 
 </main>
+<script>
+{
+  const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.querySelectorAll('.cp').forEach(c => {
+    const i = c.querySelector('input'); let q = 0, x0, y0, vai;
+    const por = v => c.style.setProperty('--x', v);
+    i.addEventListener('input', () => { cancelAnimationFrame(q); por(i.value); });
+    const segue = e => { const r = c.getBoundingClientRect(), v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); i.value = v; por(v); };
+    c.addEventListener('pointerdown', e => { cancelAnimationFrame(q); c.setPointerCapture(e.pointerId); x0 = e.clientX; y0 = e.clientY; if (vai = e.pointerType === 'mouse') segue(e); });
+    c.addEventListener('pointermove', e => {
+      if (!e.buttons) return;
+      const dx = Math.abs(e.clientX - x0);
+      vai ||= dx > 5 && dx > Math.abs(e.clientY - y0); // rolar a página com o dedo em cima da foto não mexe na anilha
+      if (vai) segue(e);
+    });
+    c.addEventListener('click', segue);
+    if (calmo || !('IntersectionObserver' in window)) return;
+    // na primeira vez que aparece, a anilha rola sozinha para mostrar como funciona
+    const olho = new IntersectionObserver(e => {
+      if (!e[0].isIntersecting) return;
+      olho.disconnect();
+      const passos = [[50, 86, 900], [86, 14, 1500], [14, 50, 1000]]; let n = 0, t0 = 0;
+      const anda = t => {
+        t0 ||= t; const [a, b, d] = passos[n], k = Math.min(1, (t - t0) / d);
+        por(a + (b - a) * (k < .5 ? 2 * k * k : 1 - (2 - 2 * k) ** 2 / 2));
+        if (k === 1) { n++; t0 = t; if (n === passos.length) return; }
+        q = requestAnimationFrame(anda);
+      };
+      q = requestAnimationFrame(anda);
+    }, { threshold: .7 });
+    olho.observe(c);
+  });
+}
+</script>
 </body>
 </html>
