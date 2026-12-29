@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>AB TEAM: nem 8, nem 80</title>
-<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e nutrição, em torno da ideia nem 8, nem 80. A pessoa mexe em um ponteiro entre extremos, conhece o Arthur, vê resultados, monta a semana de treino e abre o formulário ou o WhatsApp. Roxo chapado, branco e letras largas e arredondadas.">
+<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e nutrição, em torno da ideia nem 8, nem 80. A pessoa mexe em um ponteiro entre extremos, conhece o Arthur, vê resultados e as etapas, e abre o formulário ou o WhatsApp. Roxo chapado, branco e letras largas e arredondadas.">
 <meta name="description" content="Treino e dieta no ponto que cabe na sua vida. Consultoria online AB TEAM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="AB TEAM: nem 8, nem 80">
@@ -68,16 +68,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .eu .fala{position:relative;background:#fff;max-width:none;margin:0 calc(-1*max(5vw,18px));padding:26px max(5vw,18px);text-align:center;font-size:clamp(18px,2.3vw,22px);line-height:1.4;font-weight:600;text-wrap:balance}
 @media(min-width:1180px){.eu .fala{position:absolute;right:0;bottom:clamp(28px,4vw,56px);width:calc(50% - 27*var(--u));background:none;margin:0;padding:0;text-align:left;font-size:19px;text-wrap:pretty}}
 
-.sem{display:flex;flex-wrap:wrap;gap:clamp(10px,1.6vw,22px) clamp(24px,3.4vw,50px);margin-top:38px}
-.sem button{border:0;background:none;padding:4px 0;text-align:left;color:#8069ab;transition:color .2s}
-.sem b{display:block;font-family:Unbounded,sans-serif;font-weight:700;font-size:clamp(33px,4.7vw,62px);letter-spacing:-.055em;line-height:1.08}
-.sem span{font-size:16px;color:var(--m)}
-.sem [aria-pressed=true]{color:var(--r)}
-.sem [aria-pressed=true] span{color:var(--ink);font-weight:600}
-@media(hover:hover){.sem button:hover{color:var(--ink)}}
-.pe{display:grid;grid-template-columns:1fr auto;gap:20px 40px;align-items:center;margin-top:26px}
-.pe p{font-size:19px;font-weight:600}
-
 .pas{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
 .pas svg{display:block;width:100%;max-width:230px;height:auto;margin-bottom:20px}
 .pas{margin-top:44px}
@@ -123,14 +113,13 @@ footer a{text-decoration:none}
  .pal{grid-template-columns:1fr}.app ul{grid-template-columns:1fr 1fr}
  .pal{gap:14px}.pal>div{padding-bottom:0}.pal .lido{padding-bottom:34px}.lido p{min-height:3.2em}
  .pal .t{text-align:center}.pal .t p{margin-inline:auto}.pal .bts{justify-content:center;margin-top:18px}
- .pe{grid-template-columns:1fr}.pas{grid-template-columns:1fr 1fr}
+.pas{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
  .eu{--u:1vw}.eu .nome{gap:20vw;font-size:7.3vw;margin-top:10.5vw}.eu img{width:100%;margin-top:-15.5vw}
  .caso{grid-template-columns:1fr}.caso:not(.inv)>div:last-child{order:-1}
- .sem{flex-direction:column;gap:2px}.sem button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
 }
-@media(max-width:480px){.app ul{grid-template-columns:1fr;gap:14px}.app li{max-width:none}.pas svg{max-width:170px;margin-bottom:14px}.pas{grid-template-columns:1fr;gap:20px}.bts .btn,.pe .btn{width:100%}h1{font-size:15.2vw;text-align:left}.pal .t{text-align:left}.pal .t p{margin:0}}
+@media(max-width:480px){.app ul{grid-template-columns:1fr;gap:14px}.app li{max-width:none}.pas svg{max-width:170px;margin-bottom:14px}.pas{grid-template-columns:1fr;gap:20px}.bts .btn{width:100%}h1{font-size:15.2vw;text-align:left}.pal .t{text-align:left}.pal .t p{margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -161,13 +150,7 @@ footer a{text-decoration:none}
  <p class="small">Cada corpo responde no seu tempo. Os resultados variam de pessoa para pessoa.</p>
 </div></section>
 
-<section class="band lil" id="semana"><div class="in">
- <h2>Que dias você tem de verdade?</h2><p class="sub">Marque os dias possíveis. A divisão é um exemplo: a sua é montada pela equipe.</p>
- <div class="sem" id="sem"></div>
- <div class="pe"><p id="diz" aria-live="polite"></p><a class="btn" id="manda" target="_blank" rel="noopener" href="https://wa.me/5527997067652">Mandar essa semana para o Arthur</a></div>
-</div></section>
-
-<section class="band" id="caminho"><div class="in">
+<section class="band lil" id="caminho"><div class="in">
  <h2>Do vai e volta para o ritmo</h2>
  <div class="pas" id="pas">
   <div><h3>Chamada inicial</h3><p>É o diagnóstico: você me conta seu objetivo e o que está dificultando, e eu mostro como posso ajudar.</p></div>
@@ -207,27 +190,16 @@ const ponteiro=v=>{$('agulha').style.transform=`rotate(${ang(v)}deg)`;const z=v<
 let mexeu=false;$('ponto').oninput=e=>{mexeu=true;ponteiro(+e.target.value);guarda()};
 const balanca=()=>{const t0=performance.now(),d=3400,passo=t=>{if(mexeu)return;const x=Math.min(1,(t-t0)/d),v=44+36*Math.cos(x*Math.PI*5)*(1-x)**1.6*(x<.02?1:1);ponteiro(v);$('ponto').value=v;if(x<1)requestAnimationFrame(passo)};requestAnimationFrame(passo)};
 
-// semana
-const nomes=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
-const div={1:['Corpo inteiro'],2:['Corpo inteiro','Corpo inteiro'],3:['Superiores','Inferiores','Corpo inteiro'],4:['Superiores','Inferiores','Superiores','Inferiores'],5:['Superiores','Inferiores','Empurrar','Puxar','Pernas'],6:['Empurrar','Puxar','Pernas','Empurrar','Puxar','Pernas']};
-let dias=[0,1,3,4];
-$('sem').innerHTML=nomes.map((n,i)=>`<button type="button" data-i="${i}"><b>${n}</b><span></span></button>`).join('');
-const semana=()=>{const q=dias.length;[...$('sem').children].forEach((b,i)=>{const k=dias.indexOf(i);b.setAttribute('aria-pressed',k>=0);b.lastChild.textContent=k<0?'Livre':q===7?'Treino':div[q][k]});
- $('diz').textContent=q===0?'Zero dia é 8. Marque pelo menos um.':q===7?'Sete dias é 80. Deixe um para descansar.':q===1?'Um dia já é um começo.':q+' dias de treino, '+(7-q)+(q===6?' livre.':' livres.');
- $('manda').style.visibility=q&&q<7?'visible':'hidden';
- $('manda').href='https://wa.me/5527997067652?text='+encodeURIComponent('Olá, Arthur! Montei minha semana no site da AB TEAM. Consigo treinar em '+q+(q===1?' dia: ':' dias: ')+dias.map(i=>nomes[i].toLowerCase()).join(', ')+'. Quero conversar sobre a consultoria.')};
-$('sem').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;dias=(dias.includes(i)?dias.filter(d=>d!==i):[...dias,i]).sort();semana();guarda()};
-
 // o balanço do ponteiro diminui a cada etapa
 const em2=(a,q=86)=>[100+q*Math.cos(rad(a)),100+q*Math.sin(rad(a))].map(n=>n.toFixed(1)).join(' ');
-[[84,-66],[54,40],[30,-18],[13,0]].forEach(([l,n],i)=>$('pas').children[i].insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 200 114" aria-hidden="true"><g fill="none" stroke-width="26"><path stroke="#eadfff" d="M14 100A86 86 0 0 1 186 100"/><path stroke="#7208ff" d="M${em2(-l)}A86 86 0 0 1 ${em2(l)}"/></g><path d="M94 100L98.5 30Q100 26 101.5 30L106 100Z" fill="#170829" transform="rotate(${n} 100 100)"/><circle cx="100" cy="100" r="13" fill="#170829"/></svg>`));
+[[84,-66],[54,40],[30,-18],[13,0]].forEach(([l,n],i)=>$('pas').children[i].insertAdjacentHTML('afterbegin',`<svg viewBox="0 0 200 114" aria-hidden="true"><g fill="none" stroke-width="26"><path stroke="#cdb4fb" d="M14 100A86 86 0 0 1 186 100"/><path stroke="#7208ff" d="M${em2(-l)}A86 86 0 0 1 ${em2(l)}"/></g><path d="M94 100L98.5 30Q100 26 101.5 30L106 100Z" fill="#170829" transform="rotate(${n} 100 100)"/><circle cx="100" cy="100" r="13" fill="#170829"/></svg>`));
 
 $('lapp').innerHTML=['Treino do dia com registro de cargas','Dieta com opções de substituição','Vídeos de execução','Correção de exercícios','Lista de compras','Comunidade'].map(a=>`<li>${a}</li>`).join('');
 $('corte').oninput=e=>$('cmp').style.setProperty('--x',e.target.value+'%');
 
 const hot=window.claude?.hot;
-const guarda=()=>hot?.snapshot?.(()=>({v:$('ponto').value,m:mexeu,dias}));
-const inicia=d=>{if(d?.dias){dias=d.dias;if(d.m){mexeu=true;$('ponto').value=d.v}};semana();ponteiro(+$('ponto').value);if(!mexeu&&!calmo)balanca()};
+const guarda=()=>hot?.snapshot?.(()=>({v:$('ponto').value,m:mexeu }));
+const inicia=d=>{if(d?.m){mexeu=true;$('ponto').value=d.v}ponteiro(+$('ponto').value);if(!mexeu&&!calmo)balanca()};
 hot?.ready?hot.ready(inicia):inicia(hot?.data);
 }
 </script>
