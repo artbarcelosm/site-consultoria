@@ -43,7 +43,7 @@ nav a{text-decoration:none;font-size:15.5px}
 .marca img{width:48px;height:48px}
 nav .btn{min-height:44px;padding:0 20px}
 
-.hero{padding:clamp(18px,2.6vw,36px) max(5vw,18px) 0;overflow:hidden}
+.hero{padding:clamp(26px,2.8vw,40px) max(5vw,18px) 0;overflow:hidden}
 h1{font-size:clamp(42px,9.3vw,128px);text-align:center;letter-spacing:-.055em;line-height:1}
 .pal{display:grid;grid-template-columns:1fr minmax(0,1.75fr) 1fr;gap:28px;align-items:end;margin-top:clamp(18px,2.4vw,34px)}
 .pal>div{padding-bottom:44px}
@@ -59,13 +59,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;heigh
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--th,#fff);border:7px solid var(--tb,var(--ink))}
 .lido h3{font-size:23px;font-weight:700}
 .lido p{margin:8px 0 14px;min-height:3.1em}
-.eu{background:var(--lil);padding:clamp(40px,5vw,72px) max(5vw,18px) 0;overflow:hidden}
+.eu{--u:min(1vw,13.34px,1.35svh);background:var(--lil);padding:clamp(24px,3vw,44px) max(5vw,18px) 0;overflow:hidden}
 .eu .in{position:relative}
 .eu .oi{display:block;text-align:center;font-size:clamp(20px,2.4vw,32px);letter-spacing:-.03em;font-weight:500}
-.eu .nome{display:flex;justify-content:center;gap:min(11.4vw,146px);font-size:clamp(60px,18.6vw,248px);line-height:.95;letter-spacing:-.065em;color:var(--r);margin-inline:-2vw}
+.eu .nome{display:flex;justify-content:center;gap:calc(11.4*var(--u));font-size:calc(18.6*var(--u));line-height:.95;letter-spacing:-.065em;color:var(--r);margin-inline:-2vw}
 .eu .nome span{flex:1 1 0}.eu .nome span:first-child{text-align:right;padding-right:.065em}
-.eu img{position:relative;display:block;width:min(52vw,665px);height:auto;margin:-15.5vw auto 0;transform:translateX(-1.2%)}
-@media(min-width:1334px){.eu img{margin-top:-206px}}
+.eu img{position:relative;display:block;width:calc(52*var(--u));height:auto;margin:calc(-15.5*var(--u)) auto 0;transform:translateX(-1.2%)}
 .fala{padding:clamp(44px,5.5vw,76px) max(5vw,18px) 0}
 .fala p{max-width:34ch;margin-inline:auto;text-align:center;font-size:clamp(20px,2.1vw,28px);line-height:1.35;font-weight:600;text-wrap:balance}
 
@@ -127,7 +126,7 @@ footer a{text-decoration:none}
  .pe{grid-template-columns:1fr}.pas{grid-template-columns:1fr 1fr}
 }
 @media(max-width:640px){
- .eu .nome{gap:19.5vw}.eu img{width:100%}
+ .eu{--u:1vw}.eu .nome{gap:19.5vw}.eu img{width:100%}
  .caso{grid-template-columns:1fr}.caso:not(.inv)>div:last-child{order:-1}
  .sem{flex-direction:column;gap:2px}.sem button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
 }
@@ -138,6 +137,8 @@ footer a{text-decoration:none}
 <body>
 <nav aria-label="Principal"><div class="in"><a class="marca" href="#topo"><img src="logo.png" alt="">AB TEAM</a><a class="btn b" href="https://form.jotform.com/263427839485068" target="_blank" rel="noopener">Começar</a></div></nav>
 <main id="topo">
+<section class="eu" id="arthur"><div class="in"><h2 aria-label="Oi, eu sou o Arthur"><span class="oi">Oi, eu sou o</span><span class="nome" aria-hidden="true"><span>Art</span><span>hur</span></span></h2><img src="fotos/arthur.webp" width="840" height="642" alt="Arthur sorrindo, com as mãos na cintura, em pose de fisiculturismo"></div></section>
+
 <header class="hero roxo"><div class="in">
  <h1>Nem 8, nem 80.</h1>
  <div class="pal">
@@ -147,7 +148,6 @@ footer a{text-decoration:none}
  </div>
 </div></header>
 
-<section class="eu" id="arthur"><div class="in"><h2 aria-label="Oi, eu sou o Arthur"><span class="oi">Oi, eu sou o</span><span class="nome" aria-hidden="true"><span>Art</span><span>hur</span></span></h2><img src="fotos/arthur.webp" width="840" height="642" alt="Arthur sorrindo, com as mãos na cintura, em pose de fisiculturismo"></div></section>
 <div class="fala"><p>Guio você em cada etapa do treino e da dieta, com contato direto e ajuste no protocolo sempre que for preciso.</p></div>
 
 <section class="band" id="resultados"><div class="in">
