@@ -1,4 +1,4 @@
-# Cena 3D da AB TEAM: anilha com a logo, prato de arroz com feijão e barra.
+# Cena 3D da AB TEAM: anilha com a logo, prato com arroz, feijão, frango grelhado e salada, e barra.
 # uso: python cena.py <modo> <saida.png> <largura> <altura> <amostras> [chave=valor ...]
 import bpy, sys, math, random, re
 from mathutils import Vector, Matrix, Euler, noise
@@ -60,10 +60,15 @@ M['esmalte'] = mat('esmalte', ROXO, .16, casaco=.8)
 M['arroz'] = mat('arroz', '#f4ecdd', .45, casaco=.12, casaco_rug=.3, sss=.25, sssr=(1, .9, .75), escala=.04); varia(M['arroz'], .05)
 M['feijao'] = mat('feijao', '#1d0f16', .3, casaco=.7, casaco_rug=.16); varia(M['feijao'], .45)
 M['caldo'] = mat('caldo', '#150a0c', .12, casaco=1, casaco_rug=.04)
-M['repolho'] = mat('repolho', '#6d1f97', .32, casaco=.5, casaco_rug=.15, sss=.35, sssr=(.8, .3, 1), escala=.03); varia(M['repolho'], .45)
-M['repolho2'] = mat('repolho2', '#d9c0ea', .35, casaco=.4, sss=.5, sssr=(1, .8, 1), escala=.03)
-M['clara'] = mat('clara', '#fbfaf7', .22, casaco=.5, casaco_rug=.12, sss=.5, sssr=(1, .9, .8), escala=.06)
-M['gema'] = mat('gema', '#ffa51a', .45, casaco=.2, casaco_rug=.3, sss=.25, sssr=(1, .5, .1), escala=.04, bump=(26, .2, .02))
+def pinta(m, borra=0):
+    """usa a cor gravada em cada ponto da malha"""
+    n = m.node_tree; b = n.nodes['Principled BSDF']; a = n.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'cor'
+    n.links.new(a.outputs['Color'], b.inputs['Base Color']); return m
+M['folha'] = pinta(mat('folha', '#5fae2a', .42, casaco=.22, casaco_rug=.28, sss=.3, sssr=(.5, 1, .15), escala=.03, bump=(38, .25, .006)))
+M['casca'] = pinta(mat('casca', '#c98a45', .5, casaco=.28, casaco_rug=.3, sss=.12, sssr=(1, .5, .2), escala=.03, bump=(60, .6, .008)))
+M['frango'] = mat('frango', '#fbeedd', .5, casaco=.25, casaco_rug=.3, sss=.35, sssr=(1, .6, .35), escala=.04, bump=(46, .45, .008))
+M['pepino'] = pinta(mat('pepino', '#d5e8a8', .25, casaco=.6, casaco_rug=.1, sss=.4, sssr=(.7, 1, .4), escala=.04))
+M['tomate'] = mat('tomate', '#d5200f', .14, casaco=.9, casaco_rug=.05, sss=.25, sssr=(1, .2, .1), escala=.04)
 
 # ---------- ajudas ----------
 def obj(nome, dados, pai=None, m=None):
@@ -171,36 +176,104 @@ def malha_grao(nome, comp, raio, m, seg=10, an=9, curva_=0, achata=1):
     for p in me.polygons: p.use_smooth = True
     me.materials.append(M[m]); return me
 
-def fita(nome, comp, larg, esp, m):
-    """tirinha de repolho: fita torcida e ondulada"""
-    n = 22; v, f = [], []
-    a0 = random.uniform(0, 6.28); k1 = random.uniform(1.2, 3.2)*random.choice((-1, 1)); k2 = random.uniform(1, 3); tz = random.uniform(-1.6, 1.6)
-    x = y = 0; ang = a0
-    P = []
-    for i in range(n+1):
-        t = i/n; ang = a0 + k1*(t-.5) + .35*math.sin(t*7+k2); x += math.cos(ang)*comp/n; y += math.sin(ang)*comp/n
-        P.append((x, y, .035*math.sin(t*6.28*k2*.5+a0), ang))
-    mx = sum(p[0] for p in P)/len(P); my = sum(p[1] for p in P)/len(P)
-    for i, (x, y, z, ang) in enumerate(P):
-        t = i/n; tw = .5+tz*(t-.5); w = larg*(.55+.45*math.sin(math.pi*min(1, max(0, t*1.02))))
-        nx, ny = -math.sin(ang)*math.cos(tw), math.cos(ang)*math.cos(tw); nz = math.sin(tw)
-        bx, by, bz = math.sin(ang)*math.sin(tw), -math.cos(ang)*math.sin(tw), math.cos(tw)
-        for s, q in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-            v.append((x-mx+nx*w*s/2+bx*esp*q/2, y-my+ny*w*s/2+by*esp*q/2, z+nz*w*s/2+bz*esp*q/2))
-    for i in range(n):
-        for j in range(4): f.append((i*4+j, i*4+(j+1) % 4, (i+1)*4+(j+1) % 4, (i+1)*4+j))
-    f += [(3, 2, 1, 0), (n*4, n*4+1, n*4+2, n*4+3)]
-    me = bpy.data.meshes.new(nome); me.from_pydata(v, [], f); me.update()
-    for p in me.polygons: p.use_smooth = True
-    me.materials.append(M[m]); return me
+def mistura(a, b, t):
+    t = max(0, min(1, t)); return tuple(x+(y-x)*t for x, y in zip(a, b))
+
+def malha_cor(nome, v, f, cores, mats, idx=None):
+    me = bpy.data.meshes.new(nome); me.from_pydata(v, [], f)
+    c = me.color_attributes.new('cor', 'FLOAT_COLOR', 'POINT')
+    for k, q in enumerate(cores): c.data[k].color = q
+    for m in mats: me.materials.append(M[m])
+    for k, p in enumerate(me.polygons):
+        p.use_smooth = True
+        if idx: p.material_index = idx[k]
+    me.update(); return me
+
+def folha(nome, tam, sem):
+    """folha de alface: nasce clara no talo e vai abrindo em babados"""
+    R, A = 26, 84; v, f, c = [], [], []; sp = 2.15
+    claro, meio, forte = lin('#e4f0b4'), lin('#7cc52f'), lin('#3c9417')
+    for i in range(R+1):
+        r = i/R
+        for j in range(A+1):
+            t = j/A*2-1; a = t*sp; bab = r**2.4
+            raio = tam*r*(1-.20*abs(t)**2+.05*math.sin(a*9+sem)*r+.03*math.sin(a*23+sem*2)*r)
+            x, y = raio*math.cos(a)*1.05, raio*math.sin(a)*.86
+            z = tam*(.34*r*r*(.5+.5*t*t) + bab*(.105*math.sin(a*8+sem)+.075*math.sin(a*15+sem*1.7)+.035*math.sin(a*31+sem*3)))
+            z += tam*.10*noise.noise(Vector((x*9, y*9, sem)))*r
+            nerv = math.exp(-(t*r*9)**2)*(1-r*.7)
+            z -= tam*.05*nerv
+            v.append((x-tam*.3, y, z))
+            q = mistura(mistura(claro, meio, (r-.10)*2.4), forte, (r-.52)*1.7+.35*noise.noise(Vector((x*14, y*14, sem+4))))
+            veia = max(0, 1-abs(math.sin(a*5.5+r*.8))*9)*(1-r)*.55
+            c.append(mistura(q, claro, max(nerv*.85, veia)))
+    for i in range(R):
+        for j in range(A): k = i*(A+1)+j; f.append((k, k+A+1, k+A+2, k+1))
+    me = malha_cor(nome, v, f, c, ['folha']); return me
+
+def file_frango(pai, comp=.62, larg=.40, alt_=.10, fatias=5):
+    """filé grelhado e fatiado: por fora dourado com marcas da grelha, por dentro branquinho"""
+    dour, esc, marca, ouro, claro = lin('#c98740'), lin('#8a4a1b'), lin('#341607'), lin('#e2ad60'), lin('#efd3a2')
+    def corte(u):   # filé de peito: cabeça larga e arredondada, afinando torto até a ponta
+        p = (0, .62), (.06, .86), (.18, 1.0), (.36, 1.02), (.55, .90), (.72, .74), (.86, .56), (.95, .36), (1, .17)
+        for (a, x), (b, y) in zip(p, p[1:]):
+            if u <= b: t = (u-a)/(b-a); w = x+(y-x)*t; break
+        return larg*w/2, alt_*(.62+.42*min(1, u*5))*(1-.42*max(0, u-.35)), .05*math.sin(u*3.6)
+    na, nx = 72, 22; cortes = [0]+[(k+random.uniform(-.12, .12))/fatias for k in range(1, fatias)]+[1]
+    for k in range(fatias):
+        u0, u1 = cortes[k], cortes[k+1]; v, f, c, idx = [], [], [], []; xc = (u0+u1)/2*comp
+        for i in range(nx+1):
+            q = i/nx; u = u0+(u1-u0)*q; w, h, ey = corte(u); fim = 0
+            if k == 0: fim = max(0, 1-q*3.2)
+            if k == fatias-1: fim = max(0, 1-(1-q)*3.2)
+            red = (1-fim**2.2*.97)**.5; dobra = (.97+.03*min(1, min(q, 1-q)*9))*red
+            for j in range(na):
+                a = 2*math.pi*j/na; ca, sa = math.cos(a), math.sin(a)
+                y = w*math.copysign(abs(ca)**.62, ca)*dobra; z = (h*abs(sa)**.60 if sa > 0 else -h*.12*abs(sa)**.6)*dobra
+                X0 = u*comp; y += ey
+                on = noise.noise(Vector((X0*6, y*6, 1.3))); o2 = noise.noise(Vector((X0*19, y*19, 4)))
+                y += .022*on*(1-abs(sa)*.6); z += (.020*on+.006*o2)*max(0, sa)
+                X = X0+.34*y; v.append((X-xc, y, z))   # corte na diagonal
+                m = on*.55+o2*.45+noise.noise(Vector((X*55, y*55, 7)))*.30
+                b = mistura(mistura(dour, ouro, .30+1.1*m), claro, -.15+.9*noise.noise(Vector((X*9, y*9, 11))))
+                b = mistura(b, esc, .10+.95*max(0, 1-max(0, sa)*1.7)+m*.7)
+                l = ((X*.86-y*.60)/.098+.10*on+.05*o2) % 1; g = max(0, 1-abs(l-.5)/.24); g = min(1, g*2.2)*max(0, min(1, sa*3-.5))*max(.35, min(1, .85+1.1*m))
+                c.append(mistura(b, marca, g))
+        for i in range(nx):
+            for j in range(na): f.append((i*na+j, i*na+(j+1) % na, (i+1)*na+(j+1) % na, (i+1)*na+j)); idx.append(0)
+        # tampas do corte, com malha própria para a quina ficar marcada
+        for ponta, base_ in ((0, 0), (1, nx*na)):
+            ini = len(v)
+            for j in range(na): v.append(v[base_+j]); c.append(ouro)
+            f.append(tuple(range(ini, ini+na)) if ponta else tuple(range(ini+na-1, ini-1, -1))); idx.append(1)
+        me = malha_cor('fatia', v, f, c, ['casca', 'frango'], idx)
+        o = obj('fatia', me, pai); o.location = (xc+(k-(fatias-1)/2)*.017-comp/2, .008*(-1)**k, .004*k); o.rotation_euler = (.03*(-1)**k, -.10-.02*k, .025*math.sin(k*2.3))
+
+def pepino(nome, r=.105, e=.020):
+    casca, borda, polpa, sem_ = lin('#1f5a14'), lin('#9fcb5c'), lin('#dcebb4'), lin('#c3dc8c'); v, f, c = [], [], []; na, nr = 72, 18
+    for lado in (1, -1):
+        for i in range(nr+1):
+            q = i/nr
+            for j in range(na):
+                a = 2*math.pi*j/na; rr = r*q*(1+.008*math.sin(a*12)); z = lado*e/2*(1 if q < .96 else .75)
+                gomo = max(0, math.cos(a*3))**2*math.exp(-((q-.42)/.17)**2); sm = gomo*max(0, math.sin(a*27)*math.sin(q*44)); z += -lado*.0035*gomo+lado*.004*sm
+                v.append((rr*math.cos(a), rr*math.sin(a), z))
+                c.append(casca if q > .965 else mistura(mistura(polpa, sem_, gomo), borda, (q-.78)*5) if sm < .3 else lin('#f1f3cf'))
+    n = (nr+1)*na
+    for s_ in (0, n):
+        for i in range(nr):
+            for j in range(na):
+                q = (s_+i*na+j, s_+(i+1)*na+j, s_+(i+1)*na+(j+1) % na, s_+i*na+(j+1) % na); f.append(q if not s_ else q[::-1])
+    for j in range(na): a, b = nr*na+j, nr*na+(j+1) % na; f.append((a, a+n, b+n, b))
+    return malha_cor(nome, v, f, c, ['pepino'])
 
 def prato():
     g = vazio('prato')
     perfil = [(0, -.03), (.62, -.03), (.70, -.012), (.985, .125), (1.0, .150), (.985, .165), (.70, .036), (.62, .02), (0, .02)]
     torno('louca', arred(perfil, .05, 8), 'louca', g)
     torno('borda', arred([(.955, .112), (.988, .120), (1.012, .150), (.988, .176), (.950, .160), (.940, .152)], .012, 6), 'esmalte', g)
-    g.scale = (1, 1, 1); ex = F('espelho', 1)
-    base = .02; FX, FY = .30*ex, .16; AX = -.27*ex
+    louca = g; g = vazio('comida'); g.parent = louca; g.scale = (F('comida', 1),)*3; ex = F('espelho', 1)
+    base = .02; FX, FY = .31*ex, F('feijy', .24); AX = -.27*ex; AY = F('ay_', .26)
     def alt(x, y, cx, cy, rx, ry, h):
         d = ((x-cx)/rx)**2+((y-cy)/ry)**2
         return h*max(0, 1-d)**.62
@@ -236,7 +309,7 @@ def prato():
     # --- arroz: monte à esquerda ---
     gr = [malha_grao('ar%d' % i, .092+.008*i, .0150+.0008*i, 'arroz', 10, 9, .004*i) for i in range(3)]
     L = [[], [], []]; N = int(F('arroz', 3400)); n = 0
-    cx, cy, rx, ry, h = AX, .17, .46, .50, F('morro', .27)
+    cx, cy, rx, ry, h = AX, AY, .45, .46, F('morro', .27)
     while n < N:
         a, r = random.uniform(0, 6.283), random.random()**.5
         bor = 1+.07*noise.noise(Vector((math.cos(a)*2, math.sin(a)*2, 3)))
@@ -262,37 +335,30 @@ def prato():
     for p in me.polygons: p.use_smooth = True
     obj('miolo', me, g, 'arroz')
     for me, l in zip(gr, L): inst('arroz', me, l, g)
-    # --- repolho roxo ralado, embaixo ---
-    for i in range(int(F('repolho', 150))):
-        a, r = random.uniform(0, 6.283), math.sqrt(random.random())
-        x, y = .04+.40*r*math.cos(a), -.42+.21*r*math.sin(a)
-        if x*x+y*y > .66**2: continue
-        z = base+.02+alt(x, y, .04, -.42, .46, .27, .17)*random.uniform(.35, 1.05)
-        me = fita('rp', random.uniform(.16, .36), random.uniform(.020, .034), .008, 'repolho' if random.random() > .2 else 'repolho2')
-        o = obj('rp', me, g); o.location = (x, y, z); o.rotation_euler = (random.uniform(-.35, .35), random.uniform(-.35, .35), random.uniform(0, 6.28))
-    # --- ovo cozido, duas metades sobre o arroz ---
-    if F('ovo', 1):
-        ovos = ((-.36, -.02, .335, .45, .26, -.20), (-.07, -.10, .300, -.55, .34, .06))
-        if op.get('ovos') == 'lado': ovos = ((-.31, .33, .262, .9, -.30, .10), (-.02, .30, .222, .2, -.32, .16))
-        for (x, y, z, rz, rx_, ry_) in ovos:
-            ov = vazio('ovo'); ov.parent = g; ov.location = (x*ex, y, base+z); ov.rotation_euler = (rx_, ry_*ex, rz*ex)
-            perf = []; a_, b_ = .158, .125
-            v, f = [], []; nu, nv = 48, 14
-            forma = lambda t: (a_*math.cos(t)*(1+.07*math.cos(t)), b_*math.sin(t))
-            for i in range(nv+1):
-                fi = i/nv*math.pi/2
-                for j in range(nu):
-                    t = 2*math.pi*j/nu; X, Y = forma(t); v.append((X*math.cos(fi), Y*math.cos(fi), -b_*.95*math.sin(fi)))
-            for i in range(nv):
-                for j in range(nu): f.append((i*nu+j, (i+1)*nu+j, (i+1)*nu+(j+1) % nu, i*nu+(j+1) % nu))
-            f.append(tuple(range(nu)))
-            me = bpy.data.meshes.new('clara'); me.from_pydata(v, [], f); me.update()
-            for p in me.polygons: p.use_smooth = len(p.vertices) < 5
-            o = obj('clara', me, ov, 'clara'); bv = o.modifiers.new('b', 'BEVEL'); bv.width = .008; bv.segments = 3; bv.limit_method = 'ANGLE'
-            bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=.078)
-            y_ = bpy.context.object; y_.data.materials.append(M['gema']); y_.parent = ov; y_.scale = (1.06, 1, .22); y_.location = (.008, 0, -.002)
-            for p in y_.data.polygons: p.use_smooth = True
-    return g
+    # --- salada: folhas de alface em camadas, pepino e tomatinho ---
+    if F('salada', 1):
+        SX, SY = F('sx', .02), F('sy', -.38)
+        nf = int(F('folhas', 17))
+        for i in range(nf):
+            volta = i/nf; ext = i < nf*.62     # primeiro a roda de fora, depois o miolo
+            a = 2.399*i+.4; r = (.27 if ext else .10)*random.uniform(.8, 1.1)
+            x, y = SX+r*1.25*math.cos(a), SY+r*.62*math.sin(a)
+            me = folha('fo%d' % i, random.uniform(.20, .25) if ext else random.uniform(.15, .19), i*1.37)
+            o = obj('folha', me, g); so = o.modifiers.new('e', 'SOLIDIFY'); so.thickness = .0035
+            o.location = (x, y, base+.035+(.02 if ext else .085)+.05*volta); o.rotation_euler = (random.uniform(-.25, .25), (-.10 if ext else -.45)+random.uniform(-.15, .1), a+random.uniform(-.4, .4))
+        pe = pepino('pep')
+        for x, y, z, ax, ay_, az in ((.27, -.30, .150, -.30, .42, .3), (.36, -.38, .125, -.25, .62, 1.1), (.18, -.40, .165, .55, .10, 2)):
+            o = bpy.data.objects.new('pepino', pe); col.objects.link(o); o.parent = g; o.location = (SX+x, SY+y+.38-F('psy', .0), base+z); o.rotation_euler = (ax, ay_, az)
+        for x, y, z, t in ((-.27, -.30, .165, .078), (-.36, -.40, .130, .072), (.05, -.50, .150, .070)):
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=t)
+            o = bpy.context.object; o.data.materials.append(M['tomate']); o.parent = g; o.location = (SX+x, SY+y+.38, base+z); o.scale = (1, 1, .93)
+            for p in o.data.polygons: p.use_smooth = True
+    # --- filé de frango grelhado, encostado no arroz ---
+    if F('frango', 1):
+        fr = vazio('frango'); fr.parent = g
+        fr.location = (F('frx', -.20), F('fry', .06), base+F('frz', .20)); fr.rotation_euler = (F('frt', .42), F('frv', .0), F('frg', .10))
+        file_frango(fr, F('frc', .66), F('frl', .40))
+    return louca
 
 # ---------- barra (eixo X) ----------
 def barra(x0, x1, raio=.062):
