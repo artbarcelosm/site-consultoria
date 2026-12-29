@@ -54,7 +54,7 @@ h1 span{display:inline-block;animation:sobe .8s var(--e) both;animation-delay:ca
 .palco .a{position:absolute;right:0;bottom:0;width:38%;border-radius:22px;border:6px solid var(--bg);animation:sobe .9s .7s var(--e) both}
 
 .faixa{background:var(--claro);color:var(--tinta);overflow:hidden;padding:20px 0}
-.faixa div{display:flex;width:max-content;animation:anda 34s linear infinite}
+.faixa div{display:flex;width:max-content;animation:anda 46s linear infinite}
 .faixa:hover div{animation-play-state:paused}
 .faixa span{font-weight:600;font-size:18px;white-space:nowrap;display:flex;align-items:center;gap:26px;padding-right:26px}
 .faixa span::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--roxo)}
@@ -225,7 +225,7 @@ $('palco').innerHTML=foto(capa.depois,'Depois','d')+foto(capa.antes,'Antes','a')
 $('casos').insertAdjacentHTML('afterbegin',casos.map(c=>`<figure class="mv"><div class="par">${foto(c.antes,'Antes','')}${foto(c.depois,'Depois','d')}</div><figcaption>${c.legenda||'Tempo de acompanhamento'}</figcaption></figure>`).join(''));
 
 const h=$('titulo');h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span style="--i:${i}">${w}</span>`).join(' ');
-$('faixa').innerHTML=['Treino','Dieta','Chamada de vídeo','Ajustes','Aplicativo próprio','Lista de compras','Correção de exercícios'].map(x=>`<span>${x}</span>`).join('').repeat(4);
+$('faixa').innerHTML=['Aplicativo','Treino','Dieta','Chamada com o Arthur','Ajustes no protocolo','Comunidade'].map(x=>`<span>${x}</span>`).join('').repeat(6);
 $('onda').innerHTML=Array.from({length:8},(_,i)=>`<i style="--i:${i*i%5}"></i>`).join('');
 
 // semana que muda sozinha: 1 = treino, 0 = descanso, de segunda a domingo
