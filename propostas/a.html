@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Arthur Barcelos, AB TEAM</title>
+<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e nutrição de Arthur Barcelos. Apresenta o Arthur, mostra resultados de alunos, explica as etapas, o aplicativo e as perguntas frequentes, e leva ao formulário ou ao WhatsApp.">
+<meta name="description" content="Treino e dieta no ponto que cabe na sua vida. Consultoria online AB TEAM, com Arthur Barcelos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Arthur Barcelos, AB TEAM">
+<meta property="og:description" content="Treino e dieta no ponto que cabe na sua vida.">
+<meta property="og:image" content="https://consultoria-abteam.netlify.app/logo.png">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+h1,h2,h3,p,figure,dl,dd,ul{margin:0;padding:0}ul{list-style:none}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+
+:root{--ink:#1c1626;--m:#645c70;--r:#6a0cf0;--pl:#ece8f2;--ln:#d9d3e2;--g:max(6vw,22px)}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.s{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,64px)}
+:focus-visible{outline:2px solid var(--r);outline-offset:4px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px var(--g)}
+.mk{display:flex;align-items:center;gap:10px;font-weight:600}.mk img{width:40px;height:40px}
+.lk{padding:10px 0;font-weight:500;border-bottom:1px solid var(--ink)}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--r);color:#fff;font-weight:600;border-radius:4px;transition:background .2s}.bt:hover{background:var(--ink)}
+.ab{display:grid;grid-template-columns:1.12fr 1fr;align-items:stretch}
+.ab figure{background:var(--pl);display:flex;align-items:flex-end;justify-content:center;padding:clamp(40px,6vw,90px) clamp(16px,3vw,48px) 0}
+.ab figure img{width:100%;max-width:700px;height:auto;filter:grayscale(1) contrast(1.04)}
+.ab div{padding:clamp(40px,5vw,80px) var(--g) clamp(40px,5vw,80px) clamp(32px,5vw,84px);align-self:center}
+.ab h1 small{display:block;font:500 18px/1.4 "Instrument Sans",sans-serif;letter-spacing:0;color:var(--m);margin-bottom:12px}
+.ab h1{font-size:clamp(54px,7vw,104px);line-height:.94;letter-spacing:-.04em}
+.ab p{margin:26px 0 32px;font-size:clamp(18px,1.5vw,20px);max-width:36ch}
+.fr{padding:clamp(76px,11vw,168px) var(--g);text-align:center}
+.fr h2{font-size:clamp(52px,9.4vw,138px);letter-spacing:-.045em;line-height:.95}
+.fr p{margin:24px auto 0;font-size:clamp(18px,1.6vw,21px);color:var(--m);max-width:40ch}
+.sec{padding:0 var(--g) clamp(84px,11vw,160px)}
+.cs{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;align-items:end;margin-top:clamp(36px,5vw,72px)}
+.cs img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.cs figcaption{margin-top:10px;font-size:15px;color:var(--m)}
+.cs .t{grid-column:span 3;align-self:center}.cs .p{grid-column:span 4}.cs .q{grid-column:span 5}
+.cs .t span{display:block;color:var(--m)}.cs .t b{display:block;font-weight:400;font-size:clamp(40px,4.4vw,64px)}
+.nt{margin-top:28px;font-size:14.5px;color:var(--m)}
+.et{display:grid;grid-template-columns:1fr 1.5fr;gap:40px 6vw}
+.et li{display:grid;grid-template-columns:1fr 1.15fr;gap:8px 32px;padding:26px 0;border-top:1px solid var(--ln)}.et li:last-child{border-bottom:1px solid var(--ln)}
+.et h3{font-size:clamp(25px,2.2vw,31px);line-height:1.12}.et li p{color:var(--m)}
+.ap{background:var(--pl);padding:clamp(76px,10vw,150px) var(--g);margin-bottom:clamp(84px,11vw,160px)}
+.ap p{max-width:1080px;margin-inline:auto;font-size:clamp(28px,3.7vw,52px);line-height:1.2;text-wrap:pretty}
+.pf{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:36px 5vw;margin-top:clamp(32px,4vw,56px)}
+.pf dt{font-family:Newsreader,serif;font-size:25px;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}.pf dd{color:var(--m);max-width:46ch}
+.fi{background:var(--r);color:#fff;padding:clamp(80px,11vw,160px) var(--g);text-align:center}
+.fi h2{font-size:clamp(46px,7.6vw,112px);letter-spacing:-.04em;line-height:.96}.fi p{margin:20px 0 34px;font-size:18px}
+.fi .bt{background:#fff;color:var(--ink)}.fi .bt:hover{background:var(--ink);color:#fff}.fi .lk{border-color:#fff;margin-left:28px;display:inline-block}
+.fi :focus-visible{outline-color:#fff}
+footer{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding:28px var(--g);font-size:15px}
+@media(max-width:860px){
+ .ab{grid-template-columns:1fr}.ab div{padding:34px var(--g) 0}.ab figure{padding:34px 18px 0}
+ .et,.pf{grid-template-columns:1fr}.et li{grid-template-columns:1fr}
+ .cs{grid-template-columns:1fr 1.25fr;gap:12px}.cs .t{grid-column:1/-1;order:-1}.cs .p,.cs .q{grid-column:auto}.cs+.cs{margin-top:60px}
+}
+@media(max-width:520px){.ab .bt,.fi .bt{width:100%}.fi .lk{margin:22px 0 0}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a class="mk" href="#topo"><img src="logo.png" alt="">AB TEAM</a><a class="lk" href="https://wa.me/5527997067652?text=Ol%C3%A1%2C%20Arthur!%20Vi%20o%20site%20da%20AB%20TEAM%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a></header>
+<main id="topo">
+<section class="ab"><figure><img src="fotos/arthur.webp" width="840" height="642" alt="Arthur Barcelos sorrindo, com as mãos na cintura"></figure><div><h1><small>Oi, eu sou</small>Arthur Barcelos</h1><p>Guio você em cada etapa do treino e da dieta, com acompanhamento individualizado e ajuste no protocolo sempre que for preciso.</p><a class="bt" href="https://form.jotform.com/263427839485068" target="_blank" rel="noopener">Preencher formulário</a></div></section>
+<section class="fr"><h2>Nem 8, nem 80.</h2><p>Treino e dieta no ponto que cabe na sua vida, para você evoluir sem extremismos.</p></section>
+<section class="sec" id="resultados"><h2>Resultados de quem já passou por aqui</h2>
+ <div class="cs"><div class="t"><span>Cerca de</span><b class="s">3 meses</b></div><figure class="p"><img src="fotos/caso2-antes.jpg" width="1000" height="1333" alt="Aluna antes do acompanhamento"><figcaption>Antes</figcaption></figure><figure class="q"><img src="fotos/caso2-depois.jpg" width="1000" height="1333" alt="Aluna depois de cerca de 3 meses"><figcaption>Depois</figcaption></figure></div>
+ <div class="cs"><figure class="p"><img src="fotos/caso1-antes.jpg" width="1000" height="1333" alt="Aluno antes do acompanhamento"><figcaption>Antes</figcaption></figure><figure class="q"><img src="fotos/caso1-depois.jpg" width="1000" height="1333" alt="Aluno depois de cerca de 6 meses, com o rosto desfocado"><figcaption>Depois</figcaption></figure><div class="t"><span>Cerca de</span><b class="s">6 meses</b></div></div>
+ <p class="nt">Cada corpo responde no seu tempo. Os resultados variam de pessoa para pessoa.</p></section>
+<section class="sec et" id="etapas"><h2>Como a gente trabalha</h2><ul><li><h3>Chamada inicial</h3><p>É o diagnóstico: você me conta seu objetivo e o que está dificultando, e eu mostro como posso ajudar.</p></li><li><h3>Seu protocolo</h3><p>Treino e dieta montados para você.</p></li><li><h3>Acompanhamento</h3><p>Contato direto comigo ao longo do plano.</p></li><li><h3>Chamada de alinhamento</h3><p>Mudou a rotina ou algo precisa mudar no plano? A gente conversa e ajusta o protocolo.</p></li></ul></section>
+<section class="ap"><p class="s">No aplicativo da consultoria ficam o treino do dia, o registro de cargas, a dieta com opções de substituição, os vídeos de execução, a correção de exercícios, a lista de compras e a comunidade.</p></section>
+<section class="sec" id="perguntas"><h2>Perguntas frequentes</h2><dl class="pf"><div><dt>O que tenho acesso?</dt><dd>Treino e dieta montados pela equipe AB TEAM, e eu (Arthur) do seu lado para colocar cada etapa em prática. O plano também inclui uma chamada de alinhamento, para quando sua rotina mudar ou o protocolo precisar de ajuste.</dd></div><div><dt>Nutricionista responsável</dt><dd>João Miguel Nunes Zouain<br>CRN 25100191</dd></div><div><dt>Personal trainer responsável</dt><dd>Angelo Gabriel Bins Felizardo<br>CREF 013802-G/ES</dd></div></dl></section>
+<section class="fi"><h2>Vamos achar o seu ponto?</h2><p>Responda o formulário e eu entendo por onde começar.</p><a class="bt" href="https://form.jotform.com/263427839485068" target="_blank" rel="noopener">Preencher formulário</a><a class="lk" href="https://wa.me/5527997067652?text=Ol%C3%A1%2C%20Arthur!%20Vi%20o%20site%20da%20AB%20TEAM%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a></section>
+</main>
+<footer><a class="mk" href="#topo"><img src="logo.png" alt="">AB TEAM</a><span>Consultoria online de treino e nutrição</span><a href="https://www.instagram.com/art.barcelos" target="_blank" rel="noopener">Instagram @art.barcelos</a></footer>
+</body>
+</html>
