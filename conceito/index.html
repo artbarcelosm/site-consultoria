@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Nem 8, nem 80</title>
-<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e nutrição, em torno da ideia nem 8, nem 80. A pessoa mexe em um ponteiro entre extremos, monta a semana de treino, troca alimentos com as mesmas calorias, vê a evolução do Arthur e resultados, e abre o formulário ou o WhatsApp. Roxo chapado, branco e letras largas e arredondadas.">
+<meta name="claude:search" content="Site da AB TEAM, consultoria online de treino e nutrição, em torno da ideia nem 8, nem 80. A pessoa mexe em um ponteiro entre extremos, monta a semana de treino, troca alimentos com as mesmas calorias, vê resultados e abre o formulário ou o WhatsApp. Roxo chapado, branco e letras largas e arredondadas.">
 <meta name="description" content="Treino e dieta no ponto que cabe na sua vida. Consultoria online AB TEAM.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/png" href="logo.png">
@@ -106,15 +106,6 @@ select{display:block;width:100%;min-height:52px;margin:6px 0 16px;padding:0 14px
 .et.a{left:16px}.et.d{right:16px;background:var(--r);color:#fff}
 figcaption{margin-top:14px;font-weight:600;font-size:19px}
 
-.cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px}
-.evo{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;margin-top:40px}
-.evo div{position:relative;overflow:hidden;border-radius:32px;background:#3a2359;aspect-ratio:var(--p)}
-.evo figure:last-child div{background:var(--r)}
-.evo img,.evo svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.evo svg{fill:#ffffff24}
-.evo em{position:absolute;inset:auto 12px 18px;text-align:center;font-style:normal;font-size:15px}
-.evo figcaption{font-family:Unbounded,sans-serif;font-weight:500;font-size:18px}
-
 .duv{display:grid;grid-template-columns:.8fr 1.2fr;gap:32px 64px}
 details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center;padding:19px 0;font-weight:600;font-size:19px}
@@ -122,7 +113,6 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:6px solid var(--r);transition:background .2s}
 [open] summary::after{background:var(--r)}
 details p{padding-bottom:20px}
-dl{margin-top:26px;display:grid;gap:14px}dt{font-size:15px;color:var(--m)}dd{font-weight:600}
 
 .fim{text-align:center;overflow:hidden}
 .fim h2{font-size:clamp(36px,7.4vw,100px);letter-spacing:-.055em;line-height:1}
@@ -139,7 +129,7 @@ footer a{text-decoration:none}
  .sem{grid-template-columns:1fr;gap:7px}
  .sem button{min-height:58px;flex-direction:row;align-items:center;border-radius:20px;padding:0 20px}
  .sem [aria-pressed=true]{border-radius:99px;padding-top:0}
- .pe{grid-template-columns:1fr}.pas{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}.evo{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px)}.evo figure{flex:0 0 66%;scroll-snap-align:start}.evo div{--p:3/4!important}
+ .pe{grid-template-columns:1fr}.pas{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}
 }
 @media(max-width:480px){.pas{grid-template-columns:1fr;gap:20px}.bts .btn,.pe .btn{width:100%}h1{font-size:15.2vw;text-align:left}.pal .t{text-align:left}.pal .t p{margin:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -179,7 +169,7 @@ footer a{text-decoration:none}
  <div class="pas">
   <div><h3>Conversa inicial</h3><p>Uma chamada de vídeo sobre seu objetivo, sua rotina e o que já não deu certo.</p></div>
   <div><h3>Seu protocolo</h3><p>Treino e dieta montados para você, com prazo de entrega combinado.</p></div>
-  <div><h3>Consulta de início</h3><p>Você entende cada parte do plano antes de colocar em prática.</p></div>
+  <div><h3>Chamada de alinhamento</h3><p>A gente passa por cada parte do plano e tira suas dúvidas antes de você colocar em prática.</p></div>
   <div><h3>Acompanhamento</h3><p>Contato direto comigo e ajuste no protocolo sempre que for preciso.</p></div>
  </div>
 </div></section>
@@ -189,12 +179,7 @@ footer a{text-decoration:none}
  <ul id="lapp"></ul>
 </div></section>
 
-<section class="band ink" id="arthur"><div class="in">
- <div class="cab"><div><h2>Minha evolução, do início até hoje</h2><p class="sub">Eu sou o Arthur, e também passo por esse processo. Este é o caminho do meu físico até aqui.</p></div><a class="btn b" href="https://www.instagram.com/art.barcelos" target="_blank" rel="noopener">Ver no Instagram</a></div>
- <div class="evo" id="evo" tabindex="0" aria-label="Fotos da evolução do Arthur"></div>
-</div></section>
-
-<section class="band" id="resultados"><div class="in">
+<section class="band" id="resultados" style="padding-top:0"><div class="in">
  <h2>Quem achou o ponto</h2>
  <div class="res">
   <figure><div class="cmp" id="cmp"><img src="fotos/caso2-antes.jpg" alt="Aluna antes do acompanhamento"><img src="fotos/caso2-depois.jpg" alt="Aluna depois de cerca de 3 meses"><u></u><span class="et a">Antes</span><span class="et d">Depois</span><input type="range" id="corte" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div><figcaption>Cerca de 3 meses. Arraste para comparar.</figcaption></figure>
@@ -204,12 +189,11 @@ footer a{text-decoration:none}
 </div></section>
 
 <section class="band lil" id="duvidas"><div class="in duv">
- <div><h2>Antes de começar</h2><dl><div><dt>Quem conduz a consultoria</dt><dd>Arthur Barcelos, graduando em Nutrição na UFES</dd></div><div><dt>Nutricionista responsável</dt><dd>João Miguel Nunes Zouain, CRN 25100191</dd></div><div><dt>Personal trainer responsável</dt><dd>Angelo Gabriel Bins Felizardo, CREF 013802-G/ES</dd></div></dl></div>
+ <h2>Perguntas frequentes</h2>
  <div>
-  <details open><summary>Vou ter que cortar o que gosto de comer?</summary><p>A ideia é um plano que você consiga seguir, com suas preferências e opções de troca. Restrições por saúde são avaliadas caso a caso.</p></details>
-  <details><summary>O que está incluído?</summary><p>Treino e dieta individualizados, consulta de início, acompanhamento com ajustes e acesso ao aplicativo.</p></details>
-  <details><summary>E se eu perder um dia de treino?</summary><p>Me chama. A gente reorganiza a semana, sem começar do zero.</p></details>
-  <details><summary>Quando recebo meu protocolo?</summary><p>O prazo é combinado com você no fechamento da consultoria.</p></details>
+  <details open><summary>O que tenho acesso?</summary><p>Acompanhamento de treino e dieta da equipe AB TEAM, comigo (Arthur) guiando você em como seguir cada etapa do seu planejamento. O plano também inclui uma chamada de alinhamento.</p></details>
+  <details><summary>Nutricionista responsável</summary><p>João Miguel Nunes Zouain, CRN 25100191</p></details>
+  <details><summary>Personal trainer responsável</summary><p>Angelo Gabriel Bins Felizardo, CREF 013802-G/ES</p></details>
  </div>
 </div></section>
 
@@ -259,9 +243,6 @@ const onda=()=>{const s=$('onda'),w=s.clientWidth,h=s.clientHeight,y=x=>h/2-h*.4
 const ro=new ResizeObserver(onda);ro.observe($('onda'));
 
 $('lapp').innerHTML=[['Treino do dia','com registro de cargas'],['Dieta','com opções de substituição'],['Vídeos de execução','para cada exercício'],['Correção de exercícios','pelo próprio app'],['Lista de compras','para ir direto ao mercado'],['Comunidade','com quem também treina aqui']].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
-// MINHA EVOLUÇÃO: coloque o arquivo em foto e, se quiser, o ano ou o peso junto do título
-const evolucao=[{foto:'',t:'Início'},{foto:'',t:'No caminho'},{foto:'',t:'No palco'},{foto:'',t:'Hoje'}];
-$('evo').innerHTML=evolucao.map((e,i)=>`<figure><div style="--p:${['1/1','4/5','2/3','1/1.75'][i]}">${e.foto?`<img src="${e.foto}" alt="Arthur, ${e.t}">`:'<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M150 90c27 0 42 20 42 46 0 20-7 35-17 45v20c10 10 40 14 64 26 27 14 37 40 42 78l12 95H7l12-95c5-38 15-64 42-78 24-12 54-16 64-26v-20c-10-10-17-25-17-45 0-26 15-46 42-46z"/></svg><em>Falta a sua foto</em>'}</div><figcaption>${e.t}</figcaption></figure>`).join('');
 $('corte').oninput=e=>$('cmp').style.setProperty('--x',e.target.value+'%');
 
 const hot=window.claude?.hot;
